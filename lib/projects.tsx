@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import CheckoutThumbnailAnim from "@/components/CheckoutThumbnailAnim";
+import CaseThumb from "@/components/cs/CaseThumb";
+import { byId as ojaScreen } from "@/components/oja/screens";
+import { byId as soonerScreen } from "@/components/sooner/screens";
 
 function LockBadge({ light = false }: { light?: boolean }) {
   return (
@@ -40,6 +43,26 @@ export type Project = {
 
 
 export const projects: Project[] = [
+  {
+    title: "Sooner",
+    year: 2026,
+    description:
+      "Healthcare concept for people on NHS hospital waiting lists: a clear view of where you are, short-notice slots that fill cancellations, and check-ins that reach a nurse when things get worse.",
+    href: "/projects/sooner",
+    links: [{ label: "Case Study →", href: "/projects/sooner" }],
+    category: "Mobile Apps",
+    thumbnail: <CaseThumb bg="radial-gradient(120% 95% at 50% 0%, #2F8A76 0%, #1E6B5B 45%, #10201D 100%)" screens={[soonerScreen("plan-pathway"), soonerScreen("home-offer")]} />,
+  },
+  {
+    title: "Ọjà",
+    year: 2026,
+    description:
+      "West African meal kits for the UK diaspora. A sign-up funnel that learns how you eat, how hot you like it and who's at the table before it asks you to pay.",
+    href: "/projects/oja",
+    links: [{ label: "Case Study →", href: "/projects/oja" }],
+    category: "Mobile Apps",
+    thumbnail: <CaseThumb bg="radial-gradient(120% 95% at 50% 0%, #E0653C 0%, #C23F17 48%, #84260C 100%)" screens={[ojaScreen("welcome-hero"), ojaScreen("plan-profile")]} />,
+  },
   {
     title: "F1 Money Race",
     year: 2025,
