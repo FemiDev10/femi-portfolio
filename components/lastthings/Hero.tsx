@@ -91,7 +91,7 @@ export function LastThingsHero({ meta }: { meta: [string, string][] }) {
         </div>
       </div>
 
-      <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+      <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
         {meta.map(([k, v]) => (
           <div key={k}>
             <dt className="text-[14px]" style={{ color: INK }}>{k}</dt>

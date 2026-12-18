@@ -150,8 +150,9 @@ export default function LastThingsCaseStudy() {
       <div className="mx-auto max-w-[1040px]">
         <LastThingsHero meta={[
           ["Role", "UX researcher\nProduct designer\nSole, end to end"],
-          ["Timeline", "4 weeks, December 2026"],
-          ["Methods", "Literature review (60 sources)\nAudit of 6 banks\nHeuristic evaluation"],
+          ["Timeline", "4 weeks\n24 Nov to 18 Dec 2026"],
+          ["Tools", "Figma\nMobbin\nClaude\nClaude Code"],
+          ["Methods", "Review of 60 sources\nAudit of 6 banks\nHeuristic evaluation"],
           ["Output", `${allScreens.length} iOS screens\nA working prototype\nA test plan`],
         ]} />
 
@@ -215,6 +216,9 @@ export default function LastThingsCaseStudy() {
 
         <Section id="process" n={1} title="How I worked" principle="A double diamond, with desk research in place of interviews. Every artefact below comes from published evidence, the design itself or, where I say so, my own judgement.">
           <ProcessStrip />
+          <p className="mt-10 text-[15px] leading-[1.7] max-w-[62ch]" style={{ color: theme.muted }}>
+            <strong className="font-normal" style={{ color: theme.ink }}>Where AI came in.</strong>{" "}I used Claude and Claude Code to help find and check sources, build the screens and prototype in code, and review the page for mistakes. I set the direction and decided what to keep, change or drop.
+          </p>
         </Section>
 
         <Section id="problem" n={2} title="The problem isn't grief. It's paperwork on top of grief." principle="Around 571,000 deaths were registered in England and Wales in 2025. Behind most of them is someone doing this work.">
@@ -254,7 +258,7 @@ export default function LastThingsCaseStudy() {
                 <li>A widely quoted figure on fraud using dead people&rsquo;s identities. I couldn&rsquo;t trace it to a current primary source, so it isn&rsquo;t used.</li>
                 <li>A paper I&rsquo;d been pointed to that I couldn&rsquo;t find. The nearest verified work is cited instead.</li>
                 <li>Survey panels (Which?, charity polls) are not random samples of all bereaved people. They&rsquo;re reported with their sample sizes and treated as indicative.</li>
-                <li>One reviewer, one session, no second screener. This is a map of the field, not a census.</li>
+                <li>One reviewer, one session with Claude helping to search, no second screener. This is a map of the field, not a census.</li>
               </ul>
             </div>
           </div>
