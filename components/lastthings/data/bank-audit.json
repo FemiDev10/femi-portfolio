@@ -1,0 +1,145 @@
+{
+ "accessed": "2026-12-13",
+ "criteria": [
+  "All documents listed upfront",
+  "Start without death certificate",
+  "Online notification",
+  "Death Notification Service",
+  "Mentions Tell Us Once",
+  "Dedicated bereavement team",
+  "Funeral paid from account",
+  "Gives step timelines",
+  "Explains regular payments",
+  "Executor vs family roles",
+  "States release threshold",
+  "Emotional support signposting"
+ ],
+ "banks": [
+  {
+   "id": "Bank A",
+   "scores": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "partly",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "channels": 4,
+   "threshold": 50000,
+   "words": 2956,
+   "flesch": 68.5
+  },
+  {
+   "id": "Bank B",
+   "scores": [
+    "partly",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "partly",
+    "yes",
+    "yes",
+    "yes",
+    "yes"
+   ],
+   "channels": 3,
+   "threshold": 50000,
+   "words": 445,
+   "flesch": 66.8
+  },
+  {
+   "id": "Bank C",
+   "scores": [
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "partly",
+    "yes",
+    "partly",
+    "yes",
+    "yes"
+   ],
+   "channels": 4,
+   "threshold": 50000,
+   "words": 2493,
+   "flesch": 65.8
+  },
+  {
+   "id": "Bank D",
+   "scores": [
+    "partly",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "partly",
+    "partly",
+    "yes"
+   ],
+   "channels": 4,
+   "threshold": null,
+   "words": 4938,
+   "flesch": 67.7
+  },
+  {
+   "id": "Bank E",
+   "scores": [
+    "partly",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "partly",
+    "yes",
+    "partly",
+    "yes"
+   ],
+   "channels": 4,
+   "threshold": 50000,
+   "words": 1543,
+   "flesch": 72.9
+  },
+  {
+   "id": "Bank F",
+   "scores": [
+    "partly",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "yes",
+    "partly",
+    "yes",
+    "partly",
+    "no",
+    "yes"
+   ],
+   "channels": 3,
+   "threshold": null,
+   "words": 3407,
+   "flesch": 69.3
+  }
+ ]
+}

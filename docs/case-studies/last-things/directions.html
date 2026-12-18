@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Things directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+  :root { --sf: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #FFFFFF; color: #17181B; font-family: var(--sf); -webkit-font-smoothing: antialiased; padding: 48px 40px 64px; }
+  header.top { max-width: 1480px; margin: 0 auto 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; border-bottom: 1px solid #E3E3E0; padding-bottom: 28px; }
+  header.top h1 { font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
+  header.top p { font-size: 15px; line-height: 1.6; color: #55575C; max-width: 60ch; }
+  .grid { max-width: 1480px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .dir h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin-top: 6px; }
+  .dir .n { font-size: 13px; color: #6A6C71; font-variant-numeric: tabular-nums; }
+  .dir .idea { font-size: 15px; line-height: 1.55; margin-top: 6px; color: #2A2B2F; min-height: 70px; }
+  .phone { width: 360px; height: 780px; border-radius: 48px; padding: 10px; background: #0C0C0D; margin: 22px auto 26px; box-shadow: 0 1px 0 #00000010; }
+  .scr { width: 100%; height: 100%; border-radius: 39px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .sb { height: 50px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 30px 0 34px; font-size: 15px; font-weight: 600; }
+  .sb .isl { width: 110px; height: 32px; border-radius: 20px; background: #000; }
+  dl.spec { border-top: 1px solid #E3E3E0; font-size: 13.5px; line-height: 1.5; }
+  dl.spec div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid #E3E3E0; }
+  dl.spec dt { color: #6A6C71; }
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; box-shadow: inset 0 0 0 1px #0000001a; }
+
+  /* ── A. Ledger ───────────────────────────── */
+  .a { background: #FFFFFF; color: #141414; }
+  .a .bar { display: flex; justify-content: space-between; align-items: center; padding: 4px 18px 0; font-size: 15px; }
+  .a .bar b { font-weight: 600; }
+  .a .who { padding: 18px 20px 0; }
+  .a .who p { font-size: 13px; color: #5E5E5E; }
+  .a .who h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; margin-top: 2px; }
+  .a .total { padding: 18px 20px 14px; border-bottom: 2px solid #141414; display: flex; align-items: baseline; justify-content: space-between; }
+  .a .total .v { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .a .total .l { font-size: 13px; color: #5E5E5E; text-align: right; line-height: 1.35; }
+  .a ul { list-style: none; padding: 0 20px; }
+  .a li { display: grid; grid-template-columns: 1fr auto; padding: 11px 0 10px; border-bottom: 1px solid #DEDBD4; gap: 2px 10px; }
+  .a li .nm { font-size: 15.5px; font-weight: 500; }
+  .a li .amt { font-size: 15.5px; font-variant-numeric: tabular-nums; text-align: right; }
+  .a li .act { font-size: 13px; color: #5E5E5E; }
+  .a li .act.go { color: #1D5A45; font-weight: 600; }
+  .a li .when { font-size: 13px; color: #5E5E5E; text-align: right; font-variant-numeric: tabular-nums; }
+  .a li.done .nm, .a li.done .amt { color: #8C8C8C; text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: #141414; }
+  .a li.done .act { color: #1D5A45; }
+  .a .sec { font-size: 12.5px; font-weight: 600; color: #5E5E5E; padding: 16px 20px 0; display: flex; justify-content: space-between; }
+  .a .foot { margin-top: auto; padding: 12px 16px 30px; border-top: 1px solid #DEDBD4; background: #fff; }
+  .a .btn { height: 50px; border-radius: 8px; background: #141414; color: #fff; font-size: 16.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .a .foot p { font-size: 12.5px; color: #5E5E5E; text-align: center; margin-top: 8px; }
+
+  /* ── B. The month ahead ──────────────────── */
+  .b { background: #161514; color: #EEEAE3; }
+  .b .bar { padding: 4px 20px 0; display: flex; justify-content: space-between; font-size: 15px; color: #B9B3A9; }
+  .b h3 { font-size: 26px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; padding: 16px 20px 0; }
+  .b .sub { font-size: 14px; color: #A8A298; padding: 6px 20px 0; line-height: 1.45; }
+  .b .strip { margin: 20px 20px 0; position: relative; height: 92px; }
+  .b .axis { position: absolute; left: 0; right: 0; top: 46px; height: 1px; background: #3A3733; }
+  .b .tick { position: absolute; top: 72px; font-size: 11px; color: #8E887E; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+  .b .today { position: absolute; top: 18px; bottom: 26px; width: 2px; background: #EEEAE3; left: 0; }
+  .b .today span { position: absolute; top: -18px; left: -2px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .b .dot { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); top: 46px; }
+  .b .dot.live { background: #E8A35A; }
+  .b .dot.done { background: transparent; box-shadow: inset 0 0 0 1.5px #6B665E; }
+  .b .list { padding: 10px 20px 0; }
+  .b .row { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; padding: 12px 0; border-top: 1px solid #2C2A27; align-items: start; }
+  .b .row .d { font-size: 12.5px; color: #A8A298; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .b .row .d b { display: block; font-size: 20px; color: #EEEAE3; font-weight: 600; }
+  .b .row .nm { font-size: 15.5px; font-weight: 500; }
+  .b .row .what { font-size: 13px; color: #A8A298; margin-top: 2px; }
+  .b .row .amt { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .b .row .do { display: inline-block; margin-top: 8px; font-size: 13.5px; font-weight: 600; color: #161514; background: #E8A35A; border-radius: 6px; padding: 6px 10px; }
+  .b .row.done .nm, .b .row.done .amt { color: #77726A; }
+  .b .pause { margin-top: auto; padding: 14px 20px 30px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #2C2A27; font-size: 14px; color: #A8A298; }
+  .b .pause b { color: #EEEAE3; font-weight: 600; }
+
+  /* ── C. A letter ─────────────────────────── */
+  .c { background: #FFFFFF; color: #1B1B1B; }
+  .c .bar { padding: 4px 18px 0; font-size: 15px; display: flex; justify-content: space-between; color: #444; }
+  .c .from { display: flex; gap: 11px; align-items: center; padding: 16px 22px 0; }
+  .c .av { width: 40px; height: 40px; border-radius: 50%; background: #D8D2C6; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; }
+  .c .from p { font-size: 14px; line-height: 1.3; }
+  .c .from p span { color: #666; font-size: 13px; display: block; }
+  .c .letter { font-family: "Newsreader", Georgia, serif; font-size: 19px; line-height: 1.5; padding: 16px 22px 0; letter-spacing: -0.003em; }
+  .c .letter p + p { margin-top: 12px; }
+  .c .letter a { color: #1B1B1B; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; font-weight: 600; font-family: var(--sf); font-size: 16.5px; }
+  .c .letter .num { font-variant-numeric: tabular-nums lining-nums; }
+  .c .found { margin: 16px 22px 0; border-top: 1px solid #E1DED8; }
+  .c .found div { display: flex; justify-content: space-between; font-size: 14.5px; padding: 9px 0; border-bottom: 1px solid #E1DED8; }
+  .c .found div span:last-child { font-variant-numeric: tabular-nums; color: #444; }
+  .c .found .ok span:first-child::before { content: "✓ "; color: #2F6B3F; font-weight: 700; }
+  .c .reply { margin-top: auto; padding: 12px 16px 30px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .c .reply .in { height: 46px; border-radius: 23px; border: 1px solid #D8D4CC; display: flex; align-items: center; padding: 0 16px; color: #777; font-size: 15px; }
+  .c .reply .call { height: 46px; border-radius: 23px; padding: 0 16px; background: #1B1B1B; color: #fff; display: flex; align-items: center; font-size: 15px; font-weight: 600; }
+  footer { max-width: 1480px; margin: 40px auto 0; font-size: 13px; color: #6A6C71; border-top: 1px solid #E3E3E0; padding-top: 16px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <p style="font-size:13px;color:#6A6C71;margin-bottom:6px">Last Things: three directions for the key screen</p>
+    <h1>“What was he still paying for?”</h1>
+  </div>
+  <p>The same screen three ways: the bank has gone through Peter&rsquo;s last 12 months and found every payment still leaving his account. Tolu, his daughter and executor, sorts them. Each direction is built from a different object in the world of a death: an accountant&rsquo;s ledger, the month ahead, and a letter from a person.</p>
+</header>
+
+<div class="grid">
+
+  <!-- A -->
+  <section class="dir">
+    <p class="n">A</p>
+    <h2>The Ledger</h2>
+    <p class="idea">Closing someone&rsquo;s affairs is closing a set of accounts. Each payment is a line, and you rule it off with a pen stroke and a date. Satisfying, exact, no sentiment added.</p>
+    <div class="phone"><div class="scr a">
+      <div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+      <div class="bar"><span>‹ Back</span><b>Peter&rsquo;s account</b><span style="width:40px"></span></div>
+      <div class="who"><p>Peter Adeyemi, 1949–2026</p><h3>Still going out</h3></div>
+      <div class="total"><span class="v">£368.71</span><span class="l">a month, from<br>7 payments left</span></div>
+      <div class="sec"><span>We can stop these for you</span><span>4</span></div>
+      <ul>
+        <li><span class="nm">PureGym</span><span class="amt">£24.99</span><span class="act go">Stop for me</span><span class="when">on the 4th</span></li>
+        <li><span class="nm">Spotify</span><span class="amt">£11.99</span><span class="act go">Stop for me</span><span class="when">on the 9th</span></li>
+        <li class="done"><span class="nm">RNLI donation</span><span class="amt">£10.00</span><span class="act">Stopped, 2 Dec</span><span class="when"></span></li>
+      </ul>
+      <div class="sec"><span>They need to be told</span><span>3</span></div>
+      <ul>
+        <li><span class="nm">Lewisham council tax</span><span class="amt">£142.18</span><span class="act go">Send the notice</span><span class="when">on the 1st</span></li>
+        <li><span class="nm">TV Licence</span><span class="amt">£13.25</span><span class="act">Refund due for unused months</span><span class="when">on the 15th</span></li>
+      </ul>
+      <div class="foot"><div class="btn">Stop all 4 for me</div><p>Each one gets a letter from us with the death certificate.</p></div>
+    </div></div>
+    <dl class="spec">
+      <div><dt>Type</dt><dd>SF Pro, one weight jump. Amounts tabular, 40 / 15.5. No display face.</dd></div>
+      <div><dt>Colour</dt><dd><span class="sw" style="background:#141414"></span>ink = the record &nbsp; <span class="sw" style="background:#1D5A45"></span>green = something you can do, or done</dd></div>
+      <div><dt>Shape</dt><dd>No cards, no panels. Hairline rules, a 2px rule under the total, 8px button.</dd></div>
+      <div><dt>Signature</dt><dd>The strike-through: a stopped payment is ruled off in ink, with the date beside it.</dd></div>
+      <div><dt>Risk</dt><dd>Can tip into &ldquo;Swiss costume&rdquo; or feel cold. Kept warm by words: &ldquo;Peter&rsquo;s account&rdquo;, not &ldquo;Deceased estate&rdquo;.</dd></div>
+    </dl>
+  </section>
+
+  <!-- B -->
+  <section class="dir">
+    <p class="n">B</p>
+    <h2>The Month Ahead</h2>
+    <p class="idea">The real worry isn&rsquo;t the list, it&rsquo;s the next payment about to go. A dark, quiet screen for 1am admin. A strip shows what will leave his account before you can stop it.</p>
+    <div class="phone"><div class="scr b">
+      <div class="sb" style="color:#EEEAE3"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+      <div class="bar"><span>‹</span><span>Dad&rsquo;s money</span><span style="width:12px"></span></div>
+      <h3>Next 30 days</h3>
+      <p class="sub">5 payments will still leave Peter&rsquo;s account. The first is in 2 days.</p>
+      <div class="strip">
+        <div class="axis"></div>
+        <div class="today" style="left:0"><span>Today</span></div>
+        <div class="dot live" style="left:7%;width:16px;height:16px"></div>
+        <div class="dot done" style="left:17%;width:9px;height:9px"></div>
+        <div class="dot live" style="left:27%;width:11px;height:11px"></div>
+        <div class="dot live" style="left:50%;width:9px;height:9px"></div>
+        <div class="dot live" style="left:68%;width:13px;height:13px"></div>
+        <div class="dot live" style="left:91%;width:10px;height:10px"></div>
+        <span class="tick" style="left:4%">13 Dec</span><span class="tick" style="left:50%">28 Dec</span><span class="tick" style="left:94%">12 Jan</span>
+      </div>
+      <div class="list">
+        <div class="row"><span class="d"><b>15</b>Tue</span><div><p class="nm">TV Licence</p><p class="what">Tell them and get the unused months back</p><span class="do">Tell TV Licensing</span></div><span class="amt">£13.25</span></div>
+        <div class="row done"><span class="d"><b>17</b>Thu</span><div><p class="nm">RNLI donation</p><p class="what">Stopped yesterday</p></div><span class="amt">£10.00</span></div>
+        <div class="row"><span class="d"><b>20</b>Sun</span><div><p class="nm">EE mobile</p><p class="what">Keep it a month? His number may matter</p><span class="do">Decide later</span></div><span class="amt">£18.00</span></div>
+      </div>
+      <div class="pause"><span>3 of 11 sorted</span><b>That&rsquo;s enough for today</b></div>
+    </div></div>
+    <dl class="spec">
+      <div><dt>Type</dt><dd>SF Pro. Dates as the big numbers (20), amounts small. Time is the hierarchy.</dd></div>
+      <div><dt>Colour</dt><dd><span class="sw" style="background:#161514"></span>warm black = night &nbsp; <span class="sw" style="background:#E8A35A"></span>amber = leaves soon, act &nbsp; <span class="sw" style="background:#6B665E"></span>outline = handled</dd></div>
+      <div><dt>Shape</dt><dd>Rows on rules. Dots sized by amount. One 6px action tag per row.</dd></div>
+      <div><dt>Signature</dt><dd>The 30-day strip: each dot is a payment heading for today. Handle it and it hollows out.</dd></div>
+      <div><dt>Risk</dt><dd>&ldquo;Dark neon&rdquo; if the amber glows or spreads. Amber only ever means &ldquo;will leave soon&rdquo;.</dd></div>
+    </dl>
+  </section>
+
+  <!-- C -->
+  <section class="dir">
+    <p class="n">C</p>
+    <h2>A Letter From Grace</h2>
+    <p class="idea">The best bereavement teams already write like people. A named person goes through the account and writes to you, with the actions inside the sentences. You can reply or call her.</p>
+    <div class="phone"><div class="scr c">
+      <div class="sb"><span>9:41</span><span class="isl"></span><span>●●●</span></div>
+      <div class="bar"><span>‹</span><span></span><span></span></div>
+      <div class="from"><span class="av">GO</span><p>Grace Owusu<span>Bereavement team, Peter&rsquo;s account</span></p></div>
+      <div class="letter">
+        <p>Tolu, I&rsquo;ve been through your dad&rsquo;s account and found <span class="num">11</span> regular payments.</p>
+        <p>Four can simply stop. <a>Stop all four</a></p>
+        <p>Three need telling, and I can write to them for you with the certificate. <a>Write to them</a></p>
+        <p>I&rsquo;d leave his gas and water running until the house is sorted.</p>
+      </div>
+      <div class="found">
+        <div class="ok"><span>RNLI donation</span><span>Stopped</span></div>
+        <div><span>PureGym, Spotify, Sky, EE</span><span>£100.98</span></div>
+        <div><span>Council tax, TV Licence, insurance</span><span>£207.83</span></div>
+      </div>
+      <div class="reply"><span class="in">Reply to Grace</span><span class="call">Call</span></div>
+    </div></div>
+    <dl class="spec">
+      <div><dt>Type</dt><dd>Newsreader 19 for the letter, SF Pro for everything you tap. Two voices: the person, and the controls.</dd></div>
+      <div><dt>Colour</dt><dd><span class="sw" style="background:#1B1B1B"></span>ink &nbsp; <span class="sw" style="background:#D8D2C6"></span>stone = a person &nbsp; <span class="sw" style="background:#2F6B3F"></span>green = done</dd></div>
+      <div><dt>Shape</dt><dd>No containers at all. Underlined actions in the text, one reply bar.</dd></div>
+      <div><dt>Signature</dt><dd>Actions inside sentences, signed by a real person you can call.</dd></div>
+      <div><dt>Risk</dt><dd>Serif on white is the &ldquo;tasteful default&rdquo;. Kept honest by being a real letter, used only for the person&rsquo;s words.</dd></div>
+    </dl>
+  </section>
+</div>
+<footer>Unaffiliated concept for UK banks in general. People, amounts and dates are made up. Merchant names are used for realism only.</footer>
+</body>
+</html>
