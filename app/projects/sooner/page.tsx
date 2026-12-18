@@ -94,7 +94,7 @@ export default function SoonerCaseStudy() {
       live={<StaffSide />}
       brand={<FitBoard width={1200} height={720}><SoonerBrandSheet /></FitBoard>}
       more={[
-        { title: "Ọjà", sub: "West African meal kits for the UK diaspora, with a sign-up that learns how you eat.", org: "Concept", year: "2026", href: "/projects/oja" },
+        { title: "Last Things", sub: "A banking concept for the person sorting out a parent's money after they die.", org: "Banking concept", year: "2026", href: "/projects/last-things" },
         { title: "Wearable Fall Detection", sub: "A wearable fall-detection system for elderly patients. 93% accuracy across 200 real-world tests.", org: "HCI thesis", year: "2024", href: "/hci/fall-detection" },
         { title: "SafePulse", sub: "Civic safety intelligence: verified incidents, KYC reporting and risk patterns across Nigeria.", org: "Web app", year: "2026", href: "/projects/safepulse" },
       ]}

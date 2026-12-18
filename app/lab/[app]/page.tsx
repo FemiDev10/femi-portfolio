@@ -6,6 +6,6 @@ export const metadata = { robots: { index: false } };
 
 export default async function Lab({ params }: { params: Promise<{ app: string }> }) {
   const { app } = await params;
-  if (app !== "oja" && app !== "sooner") notFound();
+  if (app !== "oja" && app !== "sooner" && app !== "lastthings") notFound();
   return <LabGrid app={app} />;
 }

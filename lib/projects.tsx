@@ -3,7 +3,7 @@
 import Image from "next/image";
 import CheckoutThumbnailAnim from "@/components/CheckoutThumbnailAnim";
 import CaseThumb from "@/components/cs/CaseThumb";
-import { byId as ojaScreen } from "@/components/oja/screens";
+import { byId as ltScreen } from "@/components/lastthings/screens";
 import { byId as soonerScreen } from "@/components/sooner/screens";
 
 function LockBadge({ light = false }: { light?: boolean }) {
@@ -54,14 +54,14 @@ export const projects: Project[] = [
     thumbnail: <CaseThumb bg="radial-gradient(120% 95% at 50% 0%, #2F8A76 0%, #1E6B5B 45%, #10201D 100%)" screens={[soonerScreen("plan-pathway"), soonerScreen("home-offer")]} />,
   },
   {
-    title: "Ọjà",
+    title: "Last Things",
     year: 2026,
     description:
-      "West African meal kits for the UK diaspora. A sign-up funnel that learns how you eat, how hot you like it and who's at the table before it asks you to pay.",
-    href: "/projects/oja",
-    links: [{ label: "Case Study →", href: "/projects/oja" }],
+      "Banking concept for the person sorting out someone's money after they die. Built on a review of 60 published sources and an audit of six UK banks, then evaluated and fixed: the bank writes the list of payments to stop, the death certificate is sent once, and every wait has a number.",
+    href: "/projects/last-things",
+    links: [{ label: "Case Study →", href: "/projects/last-things" }],
     category: "Mobile Apps",
-    thumbnail: <CaseThumb bg="radial-gradient(120% 95% at 50% 0%, #E0653C 0%, #C23F17 48%, #84260C 100%)" screens={[ojaScreen("welcome-hero"), ojaScreen("plan-profile")]} />,
+    thumbnail: <CaseThumb bg="#ECE9E2" screens={[ltScreen("lt-home"), ltScreen("lt-payments-after")]} />,
   },
   {
     title: "F1 Money Race",
