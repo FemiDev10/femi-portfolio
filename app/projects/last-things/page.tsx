@@ -37,6 +37,8 @@ const S = (id: string) => byId(id) as ScreenDef;
 
 const toc = [
   { id: "overview", label: "Overview" },
+  { id: "decisions", label: "Three decisions" },
+  { id: "prototype", label: "Try it" },
   { id: "process", label: "How I worked" },
   { id: "problem", label: "The problem" },
   { id: "method", label: "Questions and method" },
@@ -55,7 +57,6 @@ const toc = [
   { id: "money", label: "Money before the button" },
   { id: "waits", label: "Every wait gets a number" },
   { id: "person", label: "A person, and permission to stop" },
-  { id: "prototype", label: "Try it" },
   { id: "evaluate", label: "Evaluating it" },
   { id: "next", label: "Testing with people" },
   { id: "reflect", label: "What I learned" },
@@ -159,7 +160,7 @@ export default function LastThingsCaseStudy() {
           <H2>The bank&rsquo;s side of a death: what a banking app could do for the person left to sort out their money.</H2>
           <div className="mt-3"><Body>
             <p>
-              When someone dies in the UK, a relative has to <strong style={{ color: theme.ink }}>find their accounts, tell each bank, stop the payments still going out, pay for the funeral, apply for probate</strong>{" "}and share out what&rsquo;s left. They do it while grieving, often at night, usually for the first time. The person who died might be a parent, a husband, a sister or a son, and that changes both the words that are right and who the law lets act.
+              When someone dies in the UK, a relative has to <strong style={{ color: theme.ink }}>find their accounts, tell each bank, stop the payments still going out, pay for the funeral, apply for probate</strong>{" "}and share out what&rsquo;s left. They do it while grieving, often at night, usually for the first time. The person who died might be a parent, a husband, a sister or a son, and that changes both the words that are right and who the law lets act. The legal steps here follow England and Wales. Scotland has its own process, confirmation, and Northern Ireland has its own probate office.
             </p>
             <p>
               Last Things is a concept for any UK bank or building society, from &ldquo;tell us about a death&rdquo; to the grant of probate, in <strong style={{ color: theme.ink }}>{allScreens.length} screens and a working prototype</strong>. Instead of interviewing bereaved people for a concept, I reviewed 60 published sources, audited six UK banks, mapped the journey and the service behind it, then designed, evaluated and fixed the result.
@@ -174,18 +175,49 @@ export default function LastThingsCaseStudy() {
             It happens <strong className="font-normal" style={{ color: theme.ink }}>hundreds of thousands of times a year</strong>, and the banks are where it most often <strong className="font-normal" style={{ color: theme.ink }}>stalls</strong>.
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <FactTile icon={<Users size={19} strokeWidth={1.8} />} value="About 568,000" label="deaths registered a year in England and Wales" />
+            <FactTile icon={<Users size={19} strokeWidth={1.8} />} value="About 571,000" label="deaths registered in England and Wales in 2025" />
             <FactTile icon={<Hourglass size={19} strokeWidth={1.8} />} value="4 in 10" label="executors wait over 3 months for a bank to settle" />
             <FactTile icon={<FileStack size={19} strokeWidth={1.8} />} value="1 in 5" label="executors find dealing with banks difficult" />
           </div>
-          <p className="mt-3 text-[12px]" style={{ color: theme.muted }}>Deaths: ONS registrations for England and Wales. Banks: Which?, 2025, n = 807.</p>
+          <p className="mt-3 text-[12px]" style={{ color: theme.muted }}>Deaths: ONS, registrations in England and Wales, 2025. Banks: Which?, 2025, n = 807.</p>
         </section>
 
-        <Section id="process" n={1} title="How I worked" principle="A double diamond, with desk research in place of interviews. Every artefact below was built from published evidence or measured from the design itself.">
+        <section id="decisions" className="scroll-mt-6 px-5 sm:px-10 py-12 sm:py-16">
+          <p className="text-[14px] mb-2" style={{ color: theme.muted }}>The short version</p>
+          <H2>Three decisions that shaped it</H2>
+          <div className="mt-10 grid gap-x-5 gap-y-12 md:grid-cols-3">
+            {([
+              ["lt-payments", "dusk", "Freeze first, then choose", "All six banks I audited say they cancel every Direct Debit once they're told, whatever it pays for. Here nothing leaves the account, and the family decides what stops.", "list"],
+              ["lt-verify", "clay", "Ask for proof only when money can move", "Light checks to freeze cards and see the accounts. The certificate and ID before anything is paid.", "role"],
+              ["lt-relation", "sage", "Ask who died", "My first version said “sorry about your dad” to everyone. Now the answer sets the words, and who the law lets apply.", "reflect"],
+            ] as [string, GrainTone, string, string, string][]).map(([id, tone, t, b, to], i) => {
+              const s = S(id);
+              return (
+                <div key={id}>
+                  <Grain tone={tone} className="px-6 py-8"><div className="mx-auto w-full max-w-[250px]"><Phone tone={s.tone} bg={s.bg}><s.Component /></Phone></div></Grain>
+                  <h3 className="mt-5 text-[17px] font-semibold leading-[1.35]"><span className="mr-2 tabular-nums font-normal" style={{ color: theme.muted }}>{i + 1}</span>{t}</h3>
+                  <p className="mt-2 text-[15px] leading-[1.65]" style={{ color: theme.muted }}>{b}</p>
+                  <a href={`#${to}`} aria-label={`Why: ${t}`} className="mt-1 inline-flex min-h-[44px] items-center text-[14px] underline decoration-dotted underline-offset-4" style={{ color: theme.ink }}>Why</a>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="prototype" className="scroll-mt-6 px-5 sm:px-10 py-12 sm:py-16">
+          <Kicker theme={theme}>Try it</Kicker>
+          <H2>The whole journey, clickable</H2>
+          <p className="mt-3 text-[15px] leading-[1.7] max-w-[62ch]" style={{ color: theme.muted }}>
+            It hasn&rsquo;t been tested with bereaved people yet. <a href="#next" className="underline decoration-dotted underline-offset-4" style={{ color: theme.ink }}>Here&rsquo;s how I&rsquo;d do it</a>.
+          </p>
+          <div className="mt-12"><Prototype /></div>
+        </section>
+
+        <Section id="process" n={1} title="How I worked" principle="A double diamond, with desk research in place of interviews. Every artefact below comes from published evidence, the design itself or, where I say so, my own judgement.">
           <ProcessStrip />
         </Section>
 
-        <Section id="problem" n={2} title="The problem isn't grief. It's paperwork on top of grief." principle="Around 568,000 deaths are registered in England and Wales each year. Behind most of them is someone doing this work.">
+        <Section id="problem" n={2} title="The problem isn't grief. It's paperwork on top of grief." principle="Around 571,000 deaths were registered in England and Wales in 2025. Behind most of them is someone doing this work.">
           <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <Body>
               <p>
@@ -213,7 +245,7 @@ export default function LastThingsCaseStudy() {
                 I ran a narrative, thematic review across HCI, psychology, public administration, behavioural economics, UK regulation and charity research. Searches combined terms like <em>thanatosensitive</em>, <em>digital legacy</em>, <em>sadmin</em>, <em>executor AND bank</em>, <em>administrative burden</em>, <em>sludge</em> and <em>Consumer Duty AND friction</em>.
               </p>
               <p>
-                Every academic source was checked against the Crossref API before it was allowed in. Psychology findings are taken from their abstracts, not from secondary summaries. Thirteen key documents were read in full, including the FCA&rsquo;s vulnerability guidance, the Marie Curie &ldquo;sadmin&rdquo; briefing and the latest probate statistics.
+                Every source with a DOI was checked against the Crossref API. Psychology findings are taken from their abstracts, not from secondary summaries. Thirteen key documents were read in full or in the relevant sections, including the FCA&rsquo;s vulnerability guidance, the Marie Curie &ldquo;sadmin&rdquo; briefing and the latest probate statistics.
               </p>
             </Body>
             <div>
@@ -231,7 +263,7 @@ export default function LastThingsCaseStudy() {
           </Chart>
         </Section>
 
-        <Section id="literature" n={4} title="What the literature says, and where it goes quiet" principle="HCI has studied death for fifteen years, mostly as memory and data. Nobody has designed the money.">
+        <Section id="literature" n={4} title="What the literature says, and where it goes quiet" principle="HCI has studied death for well over fifteen years, mostly as memory and data. I found no peer-reviewed HCI study of the money.">
           <Body>
             <p>
               I coded each source into themes, then asked of each theme: what does it agree on, where does it disagree, and what single design rule follows? Seven themes came out. The most useful finding was a gap: I found no peer-reviewed HCI study of closing a bank account after a death. The people who document that work are sociologists, regulators and charities.
@@ -246,11 +278,11 @@ export default function LastThingsCaseStudy() {
           <div className="mt-14" style={{ borderTop: `1px solid ${theme.line}` }}>
             {[
               ["Death in HCI", "The survivor is a steward acting for others, with duties, not just an heir (Brubaker et al., 2014).", "Ask for the person's role first. Each role gets its own permissions."],
-              ["Grief and attention", "Ordinary grief doesn't impair reasoning once distress is controlled for (Ward et al., 2007; Saavedra Pérez et al., 2015). People move back and forth between grieving and tasks (Stroebe & Schut, 1999).", "Design for interruption, not incapacity: one decision per screen, everything saved, a clear place to pick up."],
+              ["Grief and attention", "Studies of older adults found little link between ordinary grief and cognitive test scores once mood was accounted for (Ward et al., 2007; Saavedra Pérez et al., 2015). People move back and forth between grieving and tasks (Stroebe & Schut, 1999).", "Design for interruption, not incapacity: one decision per screen, everything saved, a clear place to pick up."],
               ["Burden and sludge", "Learning, compliance and psychological costs (Moynihan et al., 2015). The FCA tells firms to justify every added step (FG22/5, 9.21).", "Say everything you'll need up front. Take each document once and share it across the bank."],
               ["Regulated vulnerability", "Bereavement is a named driver of vulnerability; customers “should not have to repeat information” (FCA FG21/1, 4.60).", "Pay the funeral director from the frozen account. A named specialist who already knows the case."],
-              ["Fraud and checks", "Families already share banking passwords to help (Latulipe et al., 2022; Barber et al., 2025). Friction should protect, not punish.", "Tiered checks: light to freeze and see, strong to move money, each with a one-line reason. A real helper role."],
-              ["Care and calm", "Safety, choice and control (OHID, 2022; Chen et al., 2022). Calm technology sits at the edge of attention (Weiser & Brown, 1997).", "No celebrations or progress bars. Reminders the user schedules. The user chooses how the person is named."],
+              ["Fraud and checks", "Close others often know or share older adults' banking logins, in Canada (Latulipe et al., 2022) and the UK (Barber et al., 2025). Friction should protect, not punish.", "Tiered checks: light to freeze and see, strong to move money, each with a one-line reason. A real helper role."],
+              ["Care and calm", "Safety, choice and control (OHID, 2022; Chen et al., 2022). Calm technology sits at the edge of attention (Weiser & Brown, 1997).", "No celebrations, and no progress bar once you're past the first five questions. Reminders the user schedules. The user chooses how the person is named."],
               ["A cross-organisation service", "Probate, Tell Us Once, other banks and the funeral director all overlap (Shostack, 1984; Bitner et al., 2008). 59% haven't heard of Tell Us Once, the free government service that tells the council, pensions and HMRC in one go.", "Show who's doing what, including the parts the bank doesn't own."],
             ].map(([t, says, rule], i) => (
               <div key={t} className="grid gap-2 py-5 sm:grid-cols-[40px_200px_1fr_1fr] sm:gap-6 text-[14px] leading-[1.6]" style={{ borderBottom: `1px solid ${theme.line}` }}>
@@ -263,21 +295,21 @@ export default function LastThingsCaseStudy() {
           </div>
         </Section>
 
-        <Section id="banks" n={5} title="What banks do today" principle="Before designing, I checked what's already there. The basics are solved. What's missing is everything the literature says matters most.">
+        <Section id="banks" n={5} title="What banks do today" principle="Before designing, I checked what's already there. The basics are solved. What's missing is much of what the literature says matters most.">
           <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <Body>
               <p>
                 I read the public bereavement pages of six UK high-street banks and building societies and scored each against twelve criteria drawn from the literature review: FCA guidance, the industry&rsquo;s Bereavement Principles and the burdens people report.
               </p>
               <p>
-                All six let you start online without the certificate, use the Death Notification Service, have a dedicated team and will pay the funeral director. That&rsquo;s the floor the regulator set, and it&rsquo;s met.
+                All six let you start online without the certificate, use the Death Notification Service, have a dedicated team and will pay the funeral director. Those are the basics, and on their public pages all six cover them.
               </p>
             </Body>
             <Body>
               <p>
-                The gaps are the learning costs. Four of six send the list of documents later, by letter. Two give no probate threshold at all. Only two give timings for each step, and only three say what an executor can do that a family member can&rsquo;t. Notifying one brand doesn&rsquo;t always reach its sister brands, and no bank names a person who owns the case.
+                The gaps are the learning costs. Four of six don&rsquo;t list every document up front. Two give no probate threshold at all. Only two give timings for each step, and only three say what an executor can do that a family member can&rsquo;t. Notifying one brand doesn&rsquo;t always reach its sister brands, and only one mentions a dedicated adviser.
               </p>
-              <p className="font-semibold" style={{ opacity: 1 }}>So Last Things doesn&rsquo;t compete on the floor. It competes on the gaps: everything up front, roles made explicit, a date on every wait, and a person you can always reach.</p>
+              <p className="font-semibold" style={{ opacity: 1 }}>So Last Things doesn&rsquo;t compete on the floor. It competes on the gaps: everything up front, roles made explicit, a date on every wait, and a person one tap from home.</p>
             </Body>
           </div>
           <Chart title="Six banks against twelve criteria, weakest criteria first">
@@ -289,7 +321,7 @@ export default function LastThingsCaseStudy() {
           <Persona />
         </Section>
 
-        <Section id="journey" n={7} title="The journey today" principle="Six stages over seven months or more, across at least six organisations. The worst moments are the ones that involve the bank.">
+        <Section id="journey" n={7} title="The journey today" principle="Six stages and, on average, 6.4 organisations. For more than a quarter of people, closing the accounts takes seven months or more. The worst moments are the ones that involve the bank.">
           <JourneyMap />
         </Section>
 
@@ -320,7 +352,7 @@ export default function LastThingsCaseStudy() {
                 The rules that shaped Last Things most: one dominant element per screen; anything that happens in order hangs on one line; every waiting state says when it ends; and before anything that can&rsquo;t be undone, show the money.
               </p>
               <p>
-                My first build followed one more rule, group with space and never with boxes, and it came out as tidy lists that all looked alike. A second pass added paper textures, a glowing card and a rubber stamp, and that read as decoration. Then I copied Cash App, and it looked like every other generated money app: system font, near-black, grey fills, black pills. So I studied real products frame by frame, and wrote down one system: every sheet says what you&rsquo;re doing back to you (&ldquo;You are paying&rdquo;), and an error is a quiet row, not a red banner.
+                My first build followed one more rule, group with space and never with boxes, and it came out as tidy lists that all looked alike. A second pass added paper textures and a rubber stamp, and that read as decoration. A third leaned on one money app&rsquo;s look, and it could have been any money app. So I studied real products frame by frame, and wrote down one system: every sheet says what you&rsquo;re doing back to you (&ldquo;You are paying&rdquo;), and an error is a quiet row, not a red banner.
               </p>
               <p>
                 It was calm, and it was lifeless: thin type in outlined boxes. The last pass came from watching how good apps move. Fuse lets colour pour in from the edge of the screen and opens only the step you&rsquo;re on. Timeleft gives each kind of event its own colour. Stoic keeps a card blank until it reaches the middle. Muse hides a code until you scratch it. I kept the reasons and changed the uses: here the colour tells you which job you&rsquo;re in, and the thing you rub clear is the cause of death. The research decisions underneath didn&rsquo;t change.
@@ -330,40 +362,33 @@ export default function LastThingsCaseStudy() {
               {[
                 ["Type", "Hanken Grotesk. Bold for the question and the money, with the pence stepped back so the pounds read first."],
                 ["Colour", "One hue per job: certificate orange, payments blue, funeral rose, probate teal. The person who died has their own. Text stays ink on all of them."],
-                ["Shape", "White page, no boxes. The question sits high in the colour; the answers sit low, by the thumb. Only the sheet you act on goes dark."],
+                ["Shape", "White page, few boxes. The question sits high in the colour; the answers sit low, by the thumb. Only the sheet you act on goes dark."],
               ].map(([k, v]) => (
                 <div key={k}><p className="font-semibold">{k}</p><p className="mt-1" style={{ color: theme.muted }}>{v}</p></div>
               ))}
             </div>
           </div>
           <Explored items={[
-            { state: "Dropped", option: "On Hold, an earlier concept", why: "A screen for money a bank is holding. Accurate, but it was a status page. Bereavement asked harder questions about access, identity and care." },
             { state: "Dropped", option: "Night Shift: dark, one warm light", why: "Right for 2am, but it read as a crypto wallet in daylight. Kept as the dark mode instead." },
-            { state: "Dropped", option: "The Folder: accounts as Wallet passes", why: "Tangible, but stamping a dead person's account “Closed” could feel flippant." },
             { state: "Revised", option: "The Ledger: paper, serif, one strike", why: "Specific, but in use every screen read as the same list. The strike-through stayed for stopped payments." },
-            { state: "Dropped", option: "Paper textures, a glowing card, a stamp", why: "Read as decoration, not design. A slop scan scored it 61 out of 100." },
-            { state: "Revised", option: "Cash App's language, unbranded", why: "Clear, but it looked like every other generated money app: system font, grey fills, black pills." },
-            { state: "Revised", option: "Legible: Atkinson, navy and one cobalt", why: "Its own identity, but still my guess at calm rather than something learned from real products." },
-            { state: "Revised", option: "Violet links and grey groups", why: "Both came from a dark wallet app and looked borrowed on a white bank screen. Studying a designer's light work (ch.sh) gave white cards with a hairline edge and ink links with a dotted underline." },
             { state: "Revised", option: "Light type in hairline cards", why: "Learned from a wallet app's sheets. Calm, but every screen looked the same and nothing answered your hand. The \u201cYou are\u2026\u201d sheets stayed." },
             { state: "Kept", option: "Colour by job, and money you can move", why: "Each job has its own hue, and payments are pulled off the account by hand. You can tell where you are before reading a word." },
-            { state: "Dropped", option: "A photo of the person on every screen", why: "Grief-related cues can capture attention (O'Connor & Arizmendi, 2014). The user chooses the name, and photos are off." },
-            { state: "Kept", option: "A mark with one line for every year they lived", why: "It makes the home screen theirs without a photo. The name sets its shape, every tenth year stands taller, and it never fills up or counts down, so it can't be read as progress." },
-            { state: "Dropped", option: "A progress bar and “60% complete”", why: "Turns a death into a task to win. Replaced by “That's enough for today” and a list of what's done. One had crept back onto the home screen, so I took it out again." },
+            { state: "Kept", option: "A mark with one line for every year they lived", why: "It makes the home screen theirs without a photo, because grief-related words slowed people with complicated grief (O'Connor & Arizmendi, 2014) and a face may do the same. The name sets its shape, every tenth year stands taller, and it never fills up or counts down, so it can't be read as progress." },
+            { state: "Dropped", option: "A progress bar and “60% complete”", why: "Turns a death into a task to win. Replaced by “That's enough for today” and a list of what's done. One had crept back onto the home screen, so I took it out again. The five setup steps keep a small one, because they're short and they end." },
           ]} />
         </Section>
 
         <Section id="role" n={13} title="Start with who you are, not with a form" principle="What you can do depends on your role and on what you've proved. So the app says both, before it asks for anything.">
           <Shots items={[
-            { screen: S("lt-welcome"), caption: "The four jobs we take on, then what you'll need. You can start with just a name." },
+            { screen: S("lt-welcome"), caption: "The four jobs we take on, then what you'll need. You start with a name, birthday and address." },
             { screen: S("lt-relation"), caption: "Who died is asked, never assumed. Turn the word and the sentence closes up around it." },
             { screen: S("lt-role"), caption: "Four roles. The one you pick opens and says what it lets you do. Theme 1." },
             { screen: S("lt-naming"), caption: "“Dad”, “Peter” or a full name. The names offered depend on who died. Letters to companies always use the legal name." },
-            { screen: S("lt-verify"), caption: "Three tiers of checks. Each says what it unlocks and why it's asked." },
+            { screen: S("lt-verify"), caption: "Three tiers of checks. Each says what it unlocks, and the screen says why we ask." },
           ]} />
           <div className="mt-20">
             <h3 className="max-w-[26ch] text-[clamp(1.25rem,2.2vw,1.6rem)] leading-[1.25] tracking-[-0.02em]">The same screens, when it isn&rsquo;t a parent</h3>
-            <div className="mt-3"><Body><p>My first version assumed everyone was sorting out a parent&rsquo;s money. It doesn&rsquo;t hold: a son of 24 may well have no will, and an unmarried partner often can&rsquo;t apply for probate at all. So the relationship now sets <strong style={{ color: theme.ink }}>the words, the names offered, the law that applies and the year mark</strong>. Nothing else is redrawn.</p></Body></div>
+            <div className="mt-3"><Body><p>My first version assumed everyone was sorting out a parent&rsquo;s money. It doesn&rsquo;t hold: a son of 24 may well have no will, and without a will, an unmarried partner can&rsquo;t apply at all. So the relationship now sets <strong style={{ color: theme.ink }}>the words, the names offered, the law that applies and the year mark</strong>. Nothing else is redrawn.</p></Body></div>
           </div>
           <div className="mt-10">
             <Shots items={[
@@ -377,8 +402,8 @@ export default function LastThingsCaseStudy() {
           <div className="mt-16">
             <Annotated screen={S("lt-verify")} notes={[
               { n: 1, title: "Light checks to see, strong checks to move money", body: "Freezing cards and seeing accounts can't move a penny, so your details are enough. Moving money needs the certificate and your ID. This is proportionate verification (theme 5), made visible." },
-              { n: 2, title: "Every check says what it protects", body: <>&ldquo;We ask because money can move. It protects his estate, and you.&rdquo; The FCA expects firms to justify added steps (FG22/5, 9.21); here the justification is on the screen.</> },
-              { n: 3, title: "A way out on every request", body: "“I don't have it yet” goes straight to his accounts with what you can already do. Nothing is lost by not having a document." },
+              { n: 2, title: "The screen says why it asks", body: <>&ldquo;We ask for more only when money can move. It protects his estate, and you.&rdquo; The FCA expects firms to justify added steps (FG22/5, 9.21); here the justification is on the screen.</> },
+              { n: 3, title: "A way out on every request", body: "“Not yet” goes straight to his accounts with what you can already do. Nothing is lost by not having a document." },
             ]} />
           </div>
         </Section>
@@ -387,6 +412,9 @@ export default function LastThingsCaseStudy() {
           <Body>
             <p>
               People had to contact 6.4 organisations on average, and a quarter had to tell ten or more <Cite>Marie Curie, 2024</Cite>. Most of those organisations are in the dead person&rsquo;s bank statements. So the bank builds the list, then sorts it by who can act: what the bank can stop, what it will tell the company about, what Tell Us Once (the government’s one-call service for councils, pensions and tax) already covers, and what needs a word with family first.
+            </p>
+            <p>
+              Today, all six banks I audited say they cancel Direct Debits and standing orders once they&rsquo;re told, whatever they pay for. Last Things proposes a change: freeze first, then let the person see each payment and decide. One bank says it&rsquo;s legally obliged to cancel, so a real version would need that checked with lawyers first.
             </p>
           </Body>
           <Chart title="How the list is built from Peter's last 12 months">
@@ -405,7 +433,7 @@ export default function LastThingsCaseStudy() {
             <Annotated tone="clay" screen={S("lt-stop")} notes={[
               { n: 1, title: "Show what won't change", body: "Stopping Sky's Direct Debit doesn't close the Sky account. The sheet says so, and says the bank will send Sky a notice of death. People fear the wrong thing happening more than nothing happening." },
               { n: 2, title: "Undo for 14 days", body: "A grieving person will sometimes tap the wrong row. Reversible by default; the irreversible steps (paying money out) get their own screen." },
-              { n: 3, title: "The strike", body: "Confirming draws a green line through the name and amount, the row moves to the bottom of its group, and the monthly total counts down. State is shown by where the row lives, not by a toast." },
+              { n: 3, title: "The strike", body: "Confirming strikes through the amount, marks the row “Stopped” with a green tick, and moves it to the bottom of its group. The monthly total counts down." },
             ]} />
           </div>
         </Section>
@@ -414,7 +442,7 @@ export default function LastThingsCaseStudy() {
           <div>
             <Body>
               <p>
-                40% of people sent at least five copies of the death certificate <Cite>Marie Curie, 2024</Cite>. In the app, the certificate gets one detail screen: what was read from it, that it was checked against the register, and every team that can now see it. You never send it again.
+                40% of people sent at least five copies of the death certificate to different organisations <Cite>Marie Curie, 2024</Cite>. In the app, the certificate gets one detail screen: what was read from it, that it was checked against the register, and every team that can now see it. You never send it again.
               </p>
               <p>
                 When the photo can&rsquo;t be read, the screen says exactly which field failed, keeps everything else, and gives three ways forward, including posting it.
@@ -430,24 +458,29 @@ export default function LastThingsCaseStudy() {
         </Section>
 
         <Section id="money" n={16} title="Show the money before the button" principle="Every bank I audited will pay the funeral director from a frozen account, but each has its own rules: phone only, a printed form, no refunds of bills already paid.">
-          <Annotated tone="sage" screen={S("lt-funeral")} notes={[
-            { n: 1, title: "Where it comes from and where it goes", body: "Balance now, balance after, and “Hartley & Sons, not to you”. The payee is the funeral director, which is what the industry's Bereavement Principles allow." },
-            { n: 2, title: "Answer the question they're afraid to ask", body: "“This comes out of Peter's estate, not your money.” One sentence, in the place the worry happens." },
-            { n: 3, title: "The amount is on the button", body: "“Pay £4,180.00 to Hartley & Sons”, so the last thing read before an irreversible action is the money. The way out is “I'll do this later”." },
+          <Annotated tone="sage" screen={S("lt-funeral-review")} notes={[
+            { n: 1, title: "Where it comes from and where it goes", body: "The amount, the account it leaves, the funeral director it goes to, and what's left after. The name is checked with their bank first. Paying the director straight from the account is what the industry's Bereavement Principles allow." },
+            { n: 2, title: "Answer the question they're afraid to ask", body: "“Probate: Not needed”, and why: banks let funeral bills come out first, because the funeral can't wait." },
+            { n: 3, title: "Hold to pay", body: "This can't be undone, so it takes a press and hold, not a tap. The way out is “Later”." },
           ]} />
         </Section>
 
         <Section id="waits" n={17} title="Every wait gets a number" principle={"\u201CConstantly chasing things up because they didn't happen in the time frame given.\u201D A respondent quoted by Marie Curie, 2024"}>
           <Body>
             <p>
-              The probate step gives two numbers because the data has two shapes. The average grant takes about 5 weeks, but that hides a split: about 2 weeks if nothing goes wrong, about 14 if the registry stops it to ask a question.
+              The probate step gives two numbers because the data has two shapes. The average grant takes about 5 weeks, but that hides a split: about 2 weeks if nothing goes wrong, about 14 if the case is stopped, for example by a dispute, a problem with the will or a request for more information. With no will, letters of administration took about 10. Many banks release smaller balances without a grant, often up to about £50,000, so Peter&rsquo;s sample accounts add up to more than that.
             </p>
           </Body>
           <Chart title="Weeks from probate application to grant">
             <ProbateWeeks />
           </Chart>
           <div className="mt-16">
-            <Shots items={[S("lt-probate"), S("lt-who"), S("lt-home"), S("lt-home-after")].map((s) => ({ screen: s, caption: s.title.replace(/^\d+[a-z]? /, "") }))} />
+            <Shots items={[
+              { screen: S("lt-probate"), caption: "Drag the weeks forward to see what the grant changes." },
+              { screen: S("lt-who"), caption: "Who does what, including the parts the bank doesn't own." },
+              { screen: S("lt-home"), caption: "Day one: what's next, with a date." },
+              { screen: S("lt-home-after"), caption: "Two weeks on: what's done, and what's still waiting." },
+            ]} />
           </div>
         </Section>
 
@@ -460,13 +493,7 @@ export default function LastThingsCaseStudy() {
           ]} />
         </Section>
 
-        <section id="prototype" className="scroll-mt-6 px-5 sm:px-10 py-12 sm:py-16">
-          <Kicker theme={theme}>Try it</Kicker>
-          <H2>The whole journey, clickable</H2>
-          <div className="mt-12"><Prototype /></div>
-        </section>
-
-        <Section id="evaluate" n={19} title="Evaluating it without users" principle="I couldn't test with bereaved people, so I evaluated the design four ways and fixed what I found before writing this up.">
+        <Section id="evaluate" n={19} title="Evaluating it without users" principle="I couldn't test with bereaved people, so I evaluated the design four ways and fixed most of what I found. The colour fields and pull-off payments came later; their contrast has been checked, but the other checks haven't been repeated on them.">
           <Chart title="Heuristic evaluation">
             <Heuristics />
           </Chart>
@@ -487,7 +514,7 @@ export default function LastThingsCaseStudy() {
               <Kicker theme={theme}>Testing with people</Kicker>
               <H2>The gaps in the literature are my hypotheses</H2>
               <p className="mt-6 text-[14px] leading-[1.65] max-w-[46ch]" style={{ color: theme.muted }}>
-                Testing with bereaved people needs care: recruitment through bereavement charities, an opt-out at every step, no sessions in the first weeks after a death, and support details at the end. Nothing here has been tested yet.
+                Testing with bereaved people needs care: recruitment through bereavement charities, an opt-out at every step, no sessions in the first weeks after a death, and support details at the end. Nothing here has been tested yet. The numbers below are targets I&rsquo;d test against, not results.
               </p>
               <div className="mt-8 grid grid-cols-2 gap-6">
                 {[["Under 5 min", "to stop a payment, first time"], ["1", "upload of the death certificate"], ["0", "times asked to repeat information"], ["< 3 months", "to settle a simple estate"]].map(([v, l]) => (
@@ -522,18 +549,18 @@ export default function LastThingsCaseStudy() {
           <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <Body>
               <p>
-                <strong>The audit changed the brief.</strong> I expected banks to be failing the basics. They aren&rsquo;t: every one meets the regulator&rsquo;s floor. The opportunity moved from &ldquo;make it possible&rdquo; to &ldquo;make it knowable&rdquo;: what you&rsquo;ll need, how long, and who you are in this.
+                <strong>The audit changed the brief.</strong>{" "}I expected banks to be failing the basics. They aren&rsquo;t: on their public pages, every one covers them. The opportunity moved from &ldquo;make it possible&rdquo; to &ldquo;make it knowable&rdquo;: what you&rsquo;ll need, how long, and who you are in this.
               </p>
               <p>
-                <strong>I designed for one person and called it everyone.</strong> Tolu&rsquo;s dad was my example for so long that the assistant said &ldquo;sorry about your dad&rdquo; to whoever opened it. Asking who died fixed the words, and then showed me a bigger gap: the legal route changes too.
+                <strong>I designed for one person and called it everyone.</strong>{" "}Tolu&rsquo;s dad was my example for so long that the assistant said &ldquo;sorry about your dad&rdquo; to whoever opened it. Asking who died fixed the words, and then showed me a bigger gap: the legal route changes too.
               </p>
               <p>
-                <strong>Evaluating my own work found real bugs.</strong> The walkthrough caught a stopped payment offering to stop itself again, and the heuristic pass caught an Undo that didn&rsquo;t undo. Both are fixed, along with every other problem the evaluation found. What&rsquo;s left untested is listed in the accessibility checks: Dynamic Type and VoiceOver need a real device.
+                <strong>Evaluating my own work found real bugs.</strong>{" "}The walkthrough caught a stopped payment offering to stop itself again, and the heuristic pass caught an Undo that didn&rsquo;t undo. Both are fixed. What&rsquo;s left untested is listed in the accessibility checks: Dynamic Type and VoiceOver need a real device.
               </p>
             </Body>
             <Body>
               <p>
-                <strong>What I&rsquo;d do differently.</strong> Interview bank bereavement-team staff: they&rsquo;re not a vulnerable group, and they know the backstage the blueprint guesses at. Get a second reviewer to screen sources. And test the phone route with the same case record, because the people least able to use an app often carry the most admin.
+                <strong>What I&rsquo;d do differently.</strong>{" "}Interview bank bereavement-team staff: they&rsquo;re not a vulnerable group, and they know the backstage the blueprint guesses at. Get a second reviewer to screen sources. And test the phone route with the same case record, because the people least able to use an app often carry the most admin.
               </p>
             </Body>
           </div>
@@ -550,16 +577,22 @@ export default function LastThingsCaseStudy() {
         <section id="sources" className="scroll-mt-6 px-5 sm:px-10 py-12 sm:py-16">
           <Kicker theme={theme}>Sources</Kicker>
           <H2>Selected references</H2>
-          <p className="mt-4 text-[14px]" style={{ color: theme.muted }}>Twenty of the 60. APA 7th edition.</p>
+          <p className="mt-4 text-[14px]" style={{ color: theme.muted }}>Thirty-one of the 60. APA 7th edition.</p>
           <ul className="mt-8 grid gap-x-10 gap-y-3 text-[13px] leading-[1.55] lg:grid-cols-2" style={{ color: theme.ink }}>
             {[
               "Barber, P., Soubutts, E., Knowles, B., & Singh, A. (2025). Beyond the \"unofficial proxy\": Navigating technology support for older adults' banking activities with close others. In Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems (pp. 1–16). ACM.",
               "Bitner, M. J., Ostrom, A. L., & Morgan, F. N. (2008). Service blueprinting: A practical technique for service innovation. California Management Review, 50(3), 66–94.",
+              "British Bankers' Association. (2016). Bereavement principles [Industry code; reported in \"New banking code will ease the burden of grieving families\"]. The Gazette.",
               "Brubaker, J. R., Dombrowski, L. S., Gilbert, A. M., Kusumakaulika, N., & Hayes, G. R. (2014). Stewarding a legacy: Responsibilities and relationships in the management of post-mortem data. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (pp. 4157–4166). ACM.",
               "Chen, J. X., McDonald, A., Zou, Y., Tseng, E., Roundy, K. A., Tamersoy, A., Schaub, F., Ristenpart, T., & Dell, N. (2022). Trauma-informed computing: Towards safer technology experiences for all. In Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems (pp. 1–20). ACM.",
+              "Cifas. (2020, May 7). Cifas weekly coronavirus scam update: Callous fraudsters prey on bereaved families.",
+              "Cifas. (2025, August 5). AI fuels surge in identity fraud, as people sell their personal information: Fraudscape six-month report.",
               "Doyle, D. T., & Brubaker, J. R. (2023). Digital legacy: A systematic literature review. Proceedings of the ACM on Human-Computer Interaction, 7(CSCW2), 1–26.",
               "Financial Conduct Authority. (2021). Guidance for firms on the fair treatment of vulnerable customers (FG21/1).",
               "Financial Conduct Authority. (2022). Final non-Handbook guidance for firms on the Consumer Duty (FG22/5).",
+              "Financial Conduct Authority. (2025). Retail banks' treatment of customers in vulnerable circumstances multi-firm review: Good practice and areas for improvement.",
+              "Gach, K. Z., & Brubaker, J. R. (2021). Getting your Facebook affairs in order: User expectations in post-mortem profile management. Proceedings of the ACM on Human-Computer Interaction, 5(CSCW1), 1–29.",
+              "Getty, E., Cobb, J., Gabeler, M., Nelson, C., Weng, E., & Hancock, J. (2011). I said your name in an empty room: Grieving and continuing bonds on Facebook. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (pp. 997–1000). ACM.",
               "Latulipe, C., Dsouza, R., & Cumbers, M. (2022). Unofficial proxies: How close others help older adults with banking. In Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems (pp. 1–13). ACM.",
               "Lundorff, M., Holmgren, H., Zachariae, R., Farver-Vestergaard, I., & O'Connor, M. (2017). Prevalence of prolonged grief disorder in adult bereavement: A systematic review and meta-analysis. Journal of Affective Disorders, 212, 138–149.",
               "Marie Curie. (2024). Making \"sadmin\" simple: Policy briefing.",
@@ -567,13 +600,18 @@ export default function LastThingsCaseStudy() {
               "Ministry of Justice. (2026, September 24). Family Court Statistics Quarterly: April to June 2026. GOV.UK.",
               "Moynihan, D., Herd, P., & Harvey, H. (2015). Administrative burden: Learning, psychological, and compliance costs in citizen-state interactions. Journal of Public Administration Research and Theory, 25(1), 43–69.",
               "O'Connor, M.-F., & Arizmendi, B. J. (2014). Neuropsychological correlates of complicated grief in older spousally bereaved adults. The Journals of Gerontology, Series B: Psychological Sciences and Social Sciences, 69(1), 12–18.",
+              "Office for Health Improvement and Disparities. (2022, November 2). Working definition of trauma-informed practice. GOV.UK.",
+              "Office for National Statistics. (2026, May 27). Death registration summary statistics, England and Wales: 2025.",
               "Saavedra Pérez, H. C., Ikram, M. A., Direk, N., Prigerson, H. G., Freak-Poli, R., Verhaaren, B. F. J., Hofman, A., Vernooij, M., & Tiemeier, H. (2015). Cognition, structural brain changes and complicated grief: A population-based study. Psychological Medicine, 45(7), 1389–1399.",
+              "Shostack, G. L. (1984). Designing services that deliver. Harvard Business Review, 62(1), 133–139.",
               "Stroebe, M., & Schut, H. (1999). The dual process model of coping with bereavement: Rationale and description. Death Studies, 23(3), 197–224.",
               "Sunstein, C. R. (2019). Sludge and ordeals. Duke Law Journal, 68(8), 1843–1883.",
               "Towers, L., Reed, K., & Balazs, A. (2023). \"It would be quite good if there was somewhere that just did everything\": Perspectives on death administration following a bereavement. Bereavement: Journal of Grief and Responses to Death, 2.",
+              "UK Commission on Bereavement. (2022). Bereavement is everyone's business: Full report.",
               "Ward, L., Mathias, J. L., & Hitchings, S. E. (2007). Relationships between bereavement and cognitive functioning in older adults. Gerontology, 53(6), 362–372.",
-              "Which? (2025, August 7). Probate unpacked: Executors reveal the challenges they've faced when dealing with banks (H. Lanyon)."
-                        ].map((r) => <li key={r} className="pl-4 -indent-4">{r}</li>)}
+              "Weiser, M., & Brown, J. S. (1997). The coming age of calm technology. In P. J. Denning & R. M. Metcalfe (Eds.), Beyond calculation: The next fifty years of computing (pp. 75–85). Springer.",
+              "Which? (2025, August 7). Probate unpacked: Executors reveal the challenges they've faced when dealing with banks (H. Lanyon).",
+            ].map((r) => <li key={r} className="pl-4 -indent-4">{r}</li>)}
           </ul>
         </section>
 
@@ -583,7 +621,7 @@ export default function LastThingsCaseStudy() {
           { title: "SafePulse", sub: "Civic safety intelligence: verified incidents, KYC reporting and risk patterns across Nigeria.", org: "Web app", year: "2026", href: "/projects/safepulse" },
         ]} />
         <div className="px-5 sm:px-10 py-8 pb-24 text-[12px] leading-[1.6]" style={{ borderTop: `1px solid ${theme.line}`, color: theme.muted }}>
-          Last Things is a design concept by Femi Jimoh for UK banks in general. It isn&rsquo;t affiliated with or endorsed by any bank and imitates no bank&rsquo;s branding. Company names in the sample payments are used only as realistic examples of what appears on a statement. People, amounts and dates are made up. Statistics are cited to their published sources. Nothing here is legal or financial advice.
+          Last Things is a design concept by Femi Jimoh for UK banks in general. It isn&rsquo;t affiliated with or endorsed by any bank and imitates no bank&rsquo;s branding. Company names, colours and marks in the sample payments are used only as realistic examples of what appears on a statement. Faces are stock photos from Unsplash. People, amounts and dates are made up. Statistics are cited to their published sources. Nothing here is legal or financial advice.
         </div>
       </div>
       </div>

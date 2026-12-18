@@ -193,13 +193,15 @@ export function RelationWheel({ items, value, onChange, ink, demo = [] }: { item
 
 /* ── GrantRuler ─────────────────────────────────────────── */
 
-const DAYS = 42, GRANT = 35;
+/* Average weeks from application: 5 for a probate grant, 10 for letters of administration without a will (MoJ, April to June 2026). */
+const SPAN = (long?: boolean) => (long ? { DAYS: 84, GRANT: 70 } : { DAYS: 42, GRANT: 35 });
 const day = (d: number) => new Date(Date.UTC(2026, 11, 14 + d)).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-export const GRANT_DATE = day(GRANT);
+export const grantDate = (long?: boolean) => day(SPAN(long).GRANT);
 
-/** Six weeks, one tick a day. Drag the handle past the grant and the rest of the money opens. */
-export function GrantRuler({ demo, onOpen, tint, ink, muted, edge, page }: { demo?: boolean; onOpen: (open: boolean) => void; tint: string; ink: string; muted: string; edge: string; page: string }) {
+/** Six weeks (or twelve, with no will), one tick a day. Drag the handle past the grant and the rest of the money opens. */
+export function GrantRuler({ long, demo, onOpen, tint, ink, muted, edge, page }: { long?: boolean; demo?: boolean; onOpen: (open: boolean) => void; tint: string; ink: string; muted: string; edge: string; page: string }) {
   const reduce = useReducedMotion();
+  const { DAYS, GRANT } = SPAN(long);
   const box = useRef<HTMLDivElement>(null);
   const seen = useInView(box, { once: true, amount: 0.8 });
   const [d, setD] = useState(0);
@@ -207,7 +209,7 @@ export function GrantRuler({ demo, onOpen, tint, ink, muted, edge, page }: { dem
   const left = useTransform(pos, (v) => `${v * 100}%`);
   const touched = useRef(false);
   const open = d >= GRANT;
-  useEffect(() => pos.on("change", (v) => setD(Math.round(v * DAYS))), [pos]);
+  useEffect(() => pos.on("change", (v) => setD(Math.round(v * DAYS))), [pos, DAYS]);
   useEffect(() => { onOpen(open); }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
   // It moves on arrival and comes back, so it reads as something to drag. On the case study page it goes all the way.
   useEffect(() => {
@@ -248,7 +250,7 @@ export function GrantRuler({ demo, onOpen, tint, ink, muted, edge, page }: { dem
           const week = i % 7 === 0, gate = i === GRANT, past = i <= d;
           return (
             <span key={i} className="absolute rounded-full" style={{
-              left: `${(i / DAYS) * 100}%`, bottom: 26, width: gate ? 3 : 2, marginLeft: gate ? -1.5 : -1, height: gate ? 46 : week ? 24 : 14,
+              left: `${(i / DAYS) * 100}%`, bottom: 26, width: gate ? 3 : long ? 1.5 : 2, marginLeft: gate ? -1.5 : -1, height: gate ? 46 : week ? 24 : 14,
               background: i >= GRANT ? (past ? tint : edge) : past ? ink : edge, transition: "background .18s",
             }} />
           );

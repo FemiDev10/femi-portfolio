@@ -42,12 +42,12 @@ export function SourceFlow() {
     { n: 120, t: "Records found", s: "Web search, Crossref, Semantic Scholar, PubMed, ACM DL" },
     { n: 85, t: "Screened", s: "Title, abstract or landing page" },
     { n: 60, t: "Included", s: "Met the criteria and the source was checked to exist" },
-    { n: 13, t: "Read in full", s: "12 regulator, charity and statistics documents, 1 paper" },
+    { n: 13, t: "Read directly", s: "In full or the relevant sections: 12 regulator, charity and statistics documents, 1 paper" },
   ];
   const split = [
-    { n: 40, t: "Peer-reviewed", c: K.peer },
-    { n: 4, t: "Books", c: K.book },
-    { n: 16, t: "Regulator, government and charity", c: K.grey },
+    { n: 38, t: "Peer-reviewed", c: K.peer },
+    { n: 6, t: "Books, chapters and articles", c: K.book },
+    { n: 16, t: "Regulator, government, charity and industry", c: K.grey },
   ];
   return (
     <div ref={ref}>
@@ -100,10 +100,10 @@ type Cell = { n: number; who: string };
 const THEMES: { t: string; short: string; peer: Cell; book: Cell; grey: Cell }[] = [
   { short: "1", t: "Death in HCI: memory and data", peer: { n: 12, who: "Massimi, Odom, Moncur, Brubaker, Gach, Doyle" }, book: { n: 0, who: "" }, grey: { n: 0, who: "" } },
   { short: "2", t: "Grief, attention and decisions", peer: { n: 9, who: "Stroebe & Schut, Shear, Lundorff, Ward, Saavedra Pérez, O'Connor, Sweller, Mani" }, book: { n: 0, who: "" }, grey: { n: 0, who: "" } },
-  { short: "3", t: "Administrative burden and sludge", peer: { n: 5, who: "Towers et al., Towers & Reed, Moynihan et al., Sunstein (2)" }, book: { n: 1, who: "Herd & Moynihan" }, grey: { n: 5, who: "UK Commission on Bereavement, Marie Curie, Which? (2), FCA" } },
+  { short: "3", t: "Administrative burden and sludge", peer: { n: 4, who: "Towers et al., Towers & Reed, Moynihan et al., Sunstein (2022)" }, book: { n: 2, who: "Herd & Moynihan, Sunstein (2019, law review)" }, grey: { n: 5, who: "UK Commission on Bereavement, Marie Curie, Which? (2), FCA" } },
   { short: "4", t: "Bereavement as regulated vulnerability", peer: { n: 0, who: "" }, book: { n: 0, who: "" }, grey: { n: 5, who: "FCA (4), Bereavement Principles" } },
   { short: "5", t: "Fraud and proportionate checks", peer: { n: 2, who: "Latulipe et al., Barber et al." }, book: { n: 0, who: "" }, grey: { n: 4, who: "Cifas (2), FCA, Chayn (Hussain)" } },
-  { short: "6", t: "Care, tone and calm", peer: { n: 10, who: "Waycott, Chen, Randazzo (2), Weiser & Brown, Nielsen, Massimi, Getty, Sas & Whittaker, Herron" }, book: { n: 2, who: "Friedman & Hendry, Norman" }, grey: { n: 3, who: "OHID, Chayn (Hussain), Nielsen Norman Group" } },
+  { short: "6", t: "Care, tone and calm", peer: { n: 9, who: "Waycott, Chen, Randazzo (2), Nielsen, Massimi, Getty, Sas & Whittaker, Herron" }, book: { n: 3, who: "Friedman & Hendry, Norman, Weiser & Brown" }, grey: { n: 3, who: "OHID, Chayn (Hussain), Nielsen Norman Group" } },
   { short: "7", t: "A service that crosses organisations", peer: { n: 2, who: "Bitner et al., Towers et al." }, book: { n: 1, who: "Shostack" }, grey: { n: 3, who: "Marie Curie, Ministry of Justice, FCA" } },
 ];
 
@@ -113,7 +113,7 @@ export function EvidenceByTheme() {
   const max = 15;
   const kinds = [
     { k: "peer" as const, t: "Peer-reviewed", c: K.peer },
-    { k: "book" as const, t: "Books", c: K.book },
+    { k: "book" as const, t: "Books, chapters and articles", c: K.book },
     { k: "grey" as const, t: "Regulator, government, charity", c: K.grey },
   ];
   return (
@@ -154,7 +154,7 @@ export function EvidenceByTheme() {
           );
         })}
       </div>
-      <Caption>Sources cited under each theme in the review&rsquo;s summary table; some sources appear under more than one theme. Hover or tab to a segment to see who. The pattern is the finding: HCI and psychology are entirely peer-reviewed but are about memory and cognition, while the money itself (themes 3, 4 and 7) is documented mostly by regulators, charities and consumer bodies.</Caption>
+      <Caption>Sources cited under each theme in the review&rsquo;s summary table; some sources appear under more than one theme. Hover or tab to a segment to see who. The pattern is the finding: the work on death and grief (themes 1 and 2) is entirely peer-reviewed but is about memory and cognition, while the money itself (themes 3, 4 and 7) leans much more on regulators, charities and consumer bodies.</Caption>
     </div>
   );
 }
@@ -162,7 +162,7 @@ export function EvidenceByTheme() {
 /* ── 3. The load on one bereaved person, out of 100 ── */
 
 const LOAD: { p: number; t: string; src: string; note?: string }[] = [
-  { p: 61, t: "had difficulty with at least one practical or admin task", src: "UK Commission on Bereavement, 2022" },
+  { p: 61, t: "had difficulty with at least one practical or admin task", src: "UK Commission on Bereavement, 2022 (adults with admin responsibilities)" },
   { p: 59, t: "had never heard of Tell Us Once", src: "Marie Curie, 2024 (Opinium, n = 2,500)", note: "Tell Us Once is a free government service. After the death is registered, one call or form tells the council, the DWP (pensions and benefits), HMRC, the DVLA and the Passport Office. Most people don’t know it exists, so they ring each one themselves." },
   { p: 40, t: "sent at least five copies of the death certificate", src: "Marie Curie, 2024" },
   { p: 31, t: "spoke to five or more people at one organisation", src: "Marie Curie, 2024" },
@@ -199,7 +199,7 @@ export function LoadDots() {
             );
           })}
         </div>
-        <p className="mt-4 text-[15px] leading-[1.5]"><strong style={TAB}>{cur.p}</strong> in every 100 bereaved people {cur.t}.</p>
+        <p className="mt-4 text-[15px] leading-[1.5]"><strong style={TAB}>{cur.p}</strong> in every 100 bereaved people{cur.p === 61 ? " handling the admin" : ""} {cur.t}.</p>
         {cur.note && <p className="mt-3 text-[14px] leading-[1.55]" style={{ color: K.ink2 }}>{cur.note}</p>}
       </div>
     </div>
@@ -212,8 +212,8 @@ export function ProbateWeeks() {
   const { ref, on, reduce } = useShow(0.4);
   const rows = [
     { w: 2, t: "Grant not stopped", s: "Most applications", c: K.moss },
-    { w: 5, t: "Average, all grants", s: "April to June 2026", c: "#9C978B" },
-    { w: 14, t: "Grant stopped", s: "The registry asked for more", c: K.ink },
+    { w: 5, t: "Average, all probate grants", s: "April to June 2026", c: "#9C978B" },
+    { w: 14, t: "Grant stopped", s: "A dispute, a will problem or a query", c: K.ink },
   ];
   const ticks = [0, 2, 4, 6, 8, 10, 12, 14, 16];
   return (
@@ -237,7 +237,7 @@ export function ProbateWeeks() {
           {ticks.map((t) => <span key={t} className="absolute top-1 -translate-x-1/2" style={{ left: `${(t / 16) * 100}%`, ...TAB }}>{t}</span>)}
         </div>
       </div>
-      <Caption>Mean weeks from application to grant. Ministry of Justice, Family Court Statistics Quarterly, April to June 2026 (published 24 September 2026). This is why the tracker gives two numbers, not one.</Caption>
+      <Caption>Mean weeks from application to probate grant, England and Wales. Letters of administration without a will took about 10. Ministry of Justice, Family Court Statistics Quarterly, April to June 2026 (published 24 September 2026). This is why the tracker gives two numbers, not one.</Caption>
     </div>
   );
 }
@@ -255,7 +255,7 @@ const ROWS: { n: string; amt: string; hits: number[]; regular: boolean; note?: s
   { n: "TV Licence", amt: "£13.25", hits: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], regular: true },
   { n: "Spotify", amt: "£11.99", hits: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], regular: true },
   { n: "RNLI", amt: "£10.00", hits: [3, 4, 5, 6, 7, 8, 9, 10, 11], regular: true, note: "Started in March" },
-  { n: "State Pension (in)", amt: "£230.25", hits: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], regular: true, note: "Every 4 weeks" },
+  { n: "State Pension (in)", amt: "£739.60", hits: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], regular: true, note: "Every 4 weeks" },
   { n: "Argos", amt: "£34.99", hits: [4], regular: false, note: "Once: not regular" },
   { n: "Hospital car park", amt: "varies", hits: [8, 9, 10], regular: false, note: "Amount changes: not regular" },
 ];

@@ -19,8 +19,8 @@ const MOMENTS: { id: string; date: string; title: string; sub: string; ms: numbe
   { id: "lt-home", date: "2 Dec", title: "One line for every year.", sub: "The home screen belongs to the person who died, without using a photo.", ms: 4600, tone: "clay" },
   { id: "lt-cert", date: "12 Dec", title: "Cover what hurts to read.", sub: "The certificate has to say how he died. It stays covered until she chooses to look.", ms: 6000, tone: "clay" },
   { id: "lt-pull", date: "12 Dec", title: "Pull off what should stop.", sub: "£418.81 a month was still trying to leave his account. Each payment comes away in the hand, and the total falls.", ms: 11500, tone: "dusk" },
-  { id: "lt-funeral", date: "13 Dec", title: "Pay the funeral director.", sub: "Before probate, straight from his account. The name is checked with their bank first.", ms: 7000, tone: "clay" },
-  { id: "lt-funeral-sent", date: "13 Dec", title: "Paid, and on its way.", sub: "Where the money is, when it lands, and a receipt kept for probate.", ms: 4800, tone: "sage" },
+  { id: "lt-funeral", date: "14 Dec", title: "Pay the funeral director.", sub: "Before probate, straight from his account. The name is checked with their bank first.", ms: 7000, tone: "clay" },
+  { id: "lt-funeral-sent", date: "14 Dec", title: "Paid, and on its way.", sub: "Where the money is, when it lands, and a receipt kept for probate.", ms: 4800, tone: "sage" },
   { id: "lt-chat", date: "Any time", title: "Ask in her own words.", sub: "An assistant that knows his accounts. A person is one tap away.", ms: 6200, tone: "heather" },
   { id: "lt-probate", date: "Next", title: "Probate, in plain words.", sub: "Drag six weeks ahead and see what the grant opens up.", ms: 7200, tone: "sage" },
 ];
@@ -46,7 +46,6 @@ export function LastThingsHero({ meta }: { meta: [string, string][] }) {
       <h1 className="mt-2 max-w-[30ch] text-[clamp(1.9rem,4vw,2.6rem)] font-normal leading-[1.12] tracking-[-0.025em]" style={{ color: INK }}>
         Designing the bank&rsquo;s side of a death
       </h1>
-      <p className="mt-3 text-[14px]" style={{ color: MUTED }}>Estimated read: 14 min</p>
 
       {/* The main image */}
       <div ref={ref} className="mt-8" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>

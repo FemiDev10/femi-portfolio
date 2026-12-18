@@ -113,7 +113,7 @@ export function Scrubber({ toc }: { toc: { id: string; label: string }[] }) {
   }, [toc]);
   const shown = hover ?? cur;
   return (
-    <nav aria-label="Contents" className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2">
+    <nav aria-label="Contents" className="fixed bottom-4 right-4 z-50 sm:bottom-5 sm:left-1/2 sm:right-auto sm:-translate-x-1/2">
       {open && (
         <ol className="mb-2 max-h-[60vh] w-[290px] overflow-y-auto rounded-[16px] p-2 text-[14px]" style={{ background: "#1C1C1C", color: "#F2F2F2" }}>
           {toc.map((t, i) => (
@@ -123,15 +123,15 @@ export function Scrubber({ toc }: { toc: { id: string; label: string }[] }) {
           ))}
         </ol>
       )}
-      <div className="relative mx-auto w-max">
+      <div className="relative ml-auto w-max sm:mx-auto">
         {hover !== null && (
           <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[8px] px-2.5 py-1 text-[13px]" style={{ background: "#1C1C1C", color: "#F2F2F2" }}>{toc[shown].label}</span>
         )}
-        <div className="flex items-center rounded-full pl-2 pr-4" style={{ height: 40, background: "#1C1C1C", boxShadow: "0 6px 20px rgba(0,0,0,.18)" }}>
-          <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`Contents. Now reading ${toc[cur].label}`} className="mr-2 flex h-8 w-8 items-center justify-center rounded-full" style={{ color: "#F2F2F2" }}>
+        <div className="flex h-11 items-center rounded-full px-1.5 sm:h-10 sm:pl-2 sm:pr-4" style={{ background: "#1C1C1C", boxShadow: "0 6px 20px rgba(0,0,0,.18)" }}>
+          <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`Contents. Now reading ${toc[cur].label}`} className="flex h-8 w-8 items-center justify-center rounded-full sm:mr-2" style={{ color: "#F2F2F2" }}>
             <List size={15} strokeWidth={2} />
           </button>
-          <div className="flex items-center" style={{ gap: 4 }} onMouseLeave={() => setHover(null)}>
+          <div className="hidden items-center sm:flex" style={{ gap: 4 }} onMouseLeave={() => setHover(null)}>
             {toc.map((t, i) => (
               <a key={t.id} href={`#${t.id}`} aria-label={t.label} onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}
                 className="flex h-8 items-center" style={{ width: 4 }}>

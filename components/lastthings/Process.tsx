@@ -4,7 +4,7 @@
    Everything here is built from desk research (docs/case-studies/last-things/literature-review.md),
    the design itself (screens.tsx) and measured data (data/readability.json). No invented participants. */
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Phone } from "@/components/cs/Phone";
 import { byId } from "./screens";
@@ -37,9 +37,26 @@ function useShow(amount = 0.25) {
 
 /** Scrolls sideways on phones instead of squashing. */
 function Wide({ min, children }: { min: number; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const look = () => setMore(el.scrollWidth - el.clientWidth - el.scrollLeft > 8);
+    look();
+    const ro = new ResizeObserver(look);
+    ro.observe(el);
+    el.addEventListener("scroll", look, { passive: true });
+    return () => { ro.disconnect(); el.removeEventListener("scroll", look); };
+  }, []);
   return (
-    <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0 [scrollbar-width:thin]">
-      <div style={{ minWidth: min }}>{children}</div>
+    <div className="relative -mx-5 sm:mx-0">
+      <div ref={box} className="overflow-x-auto px-5 sm:px-0 [scrollbar-width:thin]">
+        <div style={{ minWidth: min }}>{children}</div>
+      </div>
+      {/* says there is more to the right, and goes once you reach the end */}
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-14 transition-opacity duration-200" style={{ opacity: more ? 1 : 0, background: "linear-gradient(90deg, rgba(255,255,255,0), #fff)" }} />
+      <p aria-hidden className="px-5 pt-2 text-[12px] sm:px-0" style={{ color: K.ink2, display: more ? "block" : "none" }}>Scroll sideways for the rest</p>
     </div>
   );
 }
@@ -101,13 +118,13 @@ type Note = { f: string; src: string; kind: "peer" | "grey" | "book" };
 const AFFINITY: { t: string; notes: Note[] }[] = [
   { t: "Stewards, not heirs", notes: [
     { f: "Survivors managing a profile describe duties to others, not ownership", src: "Brubaker et al., 2014", kind: "peer" },
-    { f: "Expectations of post-mortem accounts centre on trust in the person chosen", src: "Gach & Brubaker, 2021", kind: "peer" },
+    { f: "People pick the friend they feel closest to, but expect things the tool doesn't do", src: "Gach & Brubaker, 2021", kind: "peer" },
     { f: "Digital legacy research is mostly memorials, data and identity", src: "Doyle & Brubaker, 2023", kind: "peer" },
-    { f: "No peer-reviewed HCI study of closing a bank account after a death", src: "This review", kind: "peer" },
+    { f: "No peer-reviewed HCI study of closing a bank account after a death", src: "This review", kind: "book" },
   ] },
   { t: "Interrupted, not incapable", notes: [
     { f: "People move between grieving and practical tasks, and time off both is healthy", src: "Stroebe & Schut, 1999", kind: "peer" },
-    { f: "Cognitive gaps in widowed adults mostly vanish once distress is controlled for", src: "Ward et al., 2007", kind: "peer" },
+    { f: "Little link between ordinary grief and cognitive test scores once mood is accounted for", src: "Ward et al., 2007", kind: "peer" },
     { f: "Brain and cognition differences found in complicated grief, not in normal grief", src: "Saavedra Pérez et al., 2015", kind: "peer" },
     { f: "Grief-related words slow people with complicated grief", src: "O'Connor & Arizmendi, 2014", kind: "peer" },
   ] },
@@ -121,10 +138,10 @@ const AFFINITY: { t: string; notes: Note[] }[] = [
     { f: "Bereavement is a named driver of vulnerability", src: "FCA FG21/1, 2.5", kind: "grey" },
     { f: "Customers should not have to repeat information", src: "FCA FG21/1, 4.60", kind: "grey" },
     { f: "Firms must justify every added step in a journey", src: "FCA FG22/5, 9.21", kind: "grey" },
-    { f: "Banks committed to paying funeral bills from the account", src: "Bereavement Principles, 2016", kind: "grey" },
+    { f: "Banks committed to paying funeral bills from the account", src: "Bereavement Principles, 2016 (updated 2026)", kind: "grey" },
   ] },
   { t: "Checks that protect, not punish", notes: [
-    { f: "Fraudsters misuse dead people's identities to open accounts", src: "Cifas, 2025", kind: "grey" },
+    { f: "Fraudsters misuse dead people's identities to pass gambling sign-up checks", src: "Cifas, 2025", kind: "grey" },
     { f: "Fraudsters target the recently bereaved", src: "Cifas, 2020", kind: "grey" },
     { f: "Families share banking logins to help older relatives", src: "Latulipe et al., 2022", kind: "peer" },
     { f: "Helpers need a formal, easy way to act", src: "Barber et al., 2025", kind: "peer" },
@@ -150,13 +167,13 @@ export function AffinityMap() {
   return (
     <div ref={ref}>
       <div className="mb-6 flex flex-wrap items-center gap-2 text-[13px]" role="radiogroup" aria-label="Show findings from">
-        {([["all", "All 28 findings"], ["peer", `Peer-reviewed (${counts.peer})`], ["grey", `Regulator, charity, government (${counts.grey})`]] as const).map(([k, l]) => (
+        {([["all", "All 28 findings"], ["peer", `Peer-reviewed (${counts.peer})`], ["grey", `Everything else (${28 - counts.peer})`]] as const).map(([k, l]) => (
           <button key={k} role="radio" aria-checked={only === k} onClick={() => setOnly(k)} className="rounded-[8px] px-3 transition-colors duration-150 active:scale-[0.97]" style={{ minHeight: 36, background: only === k ? K.ink : "transparent", color: only === k ? "#fff" : K.ink, boxShadow: only === k ? "none" : `inset 0 0 0 1px ${K.rule}` }}>
             {l}
           </button>
         ))}
       </div>
-      <Wide min={1120}>
+      <Wide min={940}>
         <div className="grid grid-cols-7 gap-3">
           {AFFINITY.map((c, ci) => (
             <div key={c.t}>
@@ -189,7 +206,7 @@ export function AffinityMap() {
 export function Persona() {
   const s = byId("lt-home") as ScreenDef;
   return (
-    <div className="grid gap-10 lg:grid-cols-[420px_1fr] lg:gap-14">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[420px_minmax(0,1fr)] lg:gap-14">
       <div>
         <Grain tone="dusk" className="px-6 py-10">
           <div className="mx-auto w-full max-w-[320px]"><Phone tone={s.tone} bg={s.bg}><s.Component /></Phone></div>
@@ -214,10 +231,10 @@ export function Persona() {
           {[
             ["Executor", "Tolu", "Can do everything, including moving money after the certificate and ID check."],
             ["Joint account holder", "e.g. a husband or wife", "Already owns joint money. Sees joint accounts; sole accounts follow the executor rules."],
-            ["Next of kin, no will", "e.g. a parent or a sister", "Can tell the bank and stop payments. Moving money waits for letters of administration, and the law sets who may apply."],
-            ["Helper", "Kunle, her brother", "Invited by the executor. Can see and message, never move money. Replaces password sharing."],
+            ["Next of kin, no will", "e.g. a parent or a sister", "Can tell the bank. With the certificate and ID, can stop payments and pay the funeral. Paying out waits for letters of administration, and the law sets who may apply."],
+            ["Helper", "Kunle, her brother", "Invited by the executor. Can look, and stop payments if allowed. Never moves money. Replaces password sharing."],
           ].map(([r, w, d]) => (
-            <div key={r} className="grid gap-1 py-3 sm:grid-cols-[170px_150px_1fr] sm:gap-6 text-[14px] leading-[1.5]" style={{ borderBottom: `1px solid ${K.rule}` }}>
+            <div key={r} className="grid gap-1 py-3 sm:grid-cols-[130px_110px_1fr] sm:gap-4 text-[14px] leading-[1.5]" style={{ borderBottom: `1px solid ${K.rule}` }}>
               <span className="font-semibold">{r}</span><span style={{ color: K.ink2 }}>{w}</span><span>{d}</span>
             </div>
           ))}
@@ -241,7 +258,7 @@ const STAGES = [
 export function JourneyMap() {
   const { ref, on, reduce } = useShow(0.2);
   const W = 1080, H = 150, pad = 90;
-  const x = (i: number) => pad + (i * (W - pad * 2)) / (STAGES.length - 1);
+  const x = (i: number) => pad * (W / 960) + ((i + 0.12) * (W - pad * (W / 960))) / STAGES.length; // under the start of each column
   const y = (m: number) => 20 + (1 - m / 1.2) * (H - 50);
   const d = STAGES.map((s, i) => `${i ? "L" : "M"}${x(i)},${y(s.mood)}`).join(" ");
   const rows: [string, (s: (typeof STAGES)[number]) => ReactNode][] = [
@@ -251,7 +268,7 @@ export function JourneyMap() {
   ];
   return (
     <div ref={ref}>
-      <Wide min={W}>
+      <Wide min={940}>
         <div className="grid" style={{ gridTemplateColumns: `90px repeat(${STAGES.length}, 1fr)` }}>
           <span />
           {STAGES.map((s, i) => (
@@ -290,41 +307,46 @@ export function JourneyMap() {
 
 export function Insights() {
   const rows = [
-    ["4 of 6 banks send the list of documents later, by letter.", "How might we show the whole job before asking for anything?", "Say everything up front. Start with just a name."],
-    ["The same certificate goes to five teams in one bank.", "How might we make one upload reach every team?", "File it once; show who can see it."],
+    ["4 of 6 banks don't list every document up front.", "How might we show the whole job before asking for anything?", "Say everything up front. Start with a name, birthday and address."],
+    ["Documents sent to one part of a bank don't reach another.", "How might we make one upload reach every team?", "File it once; show who can see it."],
     ["Finding what's still going out means reading a year of statements.", "How might we use what the bank already knows?", "The bank writes the list from 12 months of payments."],
     ["Checks feel like suspicion when nobody says why they're there.", "How might we make checks feel like protection?", "Tier the checks and give each a one-line reason."],
     ["Waiting without a date is worse than a long wait with one.", "How might we make every wait predictable?", "Every waiting state has a number and a date."],
     ["Grief comes in waves; the admin can't demand a single sitting.", "How might we let people stop without losing their place?", "Everything saves. “That's enough for today” is a feature."],
-    ["Families already share passwords to help each other.", "How might we let family help without breaking the rules?", "A helper role that can see and message, never move money."],
+    ["Families already share passwords to help each other.", "How might we let family help without breaking the rules?", "A helper role that can look, and stop payments if allowed, but never move money."],
   ];
   return (
-    <Wide min={760}>
-      <div className="grid grid-cols-[1fr_1fr_1fr] text-[14px] leading-[1.5]">
-        {["Insight", "How might we", "Principle in the design"].map((h) => <p key={h} className="pb-2 text-[12px] font-semibold" style={{ color: K.ink2 }}>{h}</p>)}
-        {rows.map((r) => r.map((c, i) => (
-          <p key={c} className="py-3 pr-6" style={{ borderTop: `1px solid ${K.rule}`, fontFamily: i === 1 ? SERIF : undefined, fontSize: i === 1 ? 16 : undefined, fontWeight: i === 2 ? 600 : 400 }}>{c}</p>
-        )))}
+    <div className="text-[14px] leading-[1.5]">
+      <div className="hidden grid-cols-3 gap-6 pb-2 text-[12px] font-semibold sm:grid" style={{ color: K.ink2 }}>
+        {["Insight", "How might we", "Principle in the design"].map((h) => <p key={h}>{h}</p>)}
       </div>
-    </Wide>
+      {rows.map(([insight, hmw, rule]) => (
+        <div key={insight} className="grid gap-2 py-4 sm:grid-cols-3 sm:gap-6 sm:py-3" style={{ borderTop: `1px solid ${K.rule}` }}>
+          <p>{insight}</p>
+          <p style={{ fontFamily: SERIF, fontSize: 16, color: K.ink2 }}>{hmw}</p>
+          <p className="font-semibold">{rule}</p>
+        </div>
+      ))}
+    </div>
   );
 }
 
 /* ── Service blueprint ── */
 
-const BP_STEPS = ["Tell the bank", "Prove role", "Stop payments", "File certificate", "Pay funeral", "Probate", "Close and share out"];
+const BP_STEPS = ["Tell the bank", "Prove role", "File certificate", "Stop payments", "Pay funeral", "Probate", "Close and share out"];
 const BP_LANES: { lane: string; note?: string; cells: string[] }[] = [
-  { lane: "Evidence", cells: ["Welcome screen, what you'll need", "Tier screen", "Payments list", "Certificate detail screen", "Receipt in documents", "Timeline with dates", "Final statement"] },
-  { lane: "Tolu", cells: ["Gives Peter's name and her role", "Shows ID when moving money", "Taps each payment, confirms", "Photographs it once", "Confirms amount and payee", "Applies online, uploads grant", "Chooses how money is shared"] },
-  { lane: "App (frontstage)", note: "line of interaction", cells: ["Saves as she goes", "Explains each check", "Sheet: what this won't do", "Says which field failed", "Amount on the button", "Two numbers: 5 or 14 weeks", "Shows what's left to do"] },
-  { lane: "Bereavement team (backstage)", note: "line of visibility", cells: ["Opens one case, assigns an adviser", "Reviews flagged checks", "Cancels mandates, sends notices", "Checks the register entry", "Pays funeral director", "Checks the grant", "Releases funds"] },
-  { lane: "Support", cells: ["Death Notification Service", "Fraud and ID checks", "Direct Debit scheme", "GRO register", "Funeral director", "Probate registry, HMRC", "Beneficiaries' banks"] },
+  { lane: "Evidence", cells: ["Welcome screen, what you'll need", "Tier screen", "Certificate detail screen", "Payments list", "Receipt in documents", "Timeline with dates", "Final statement"] },
+  { lane: "Tolu", cells: ["Gives Peter's name and her role", "Shows ID when moving money", "Photographs it once", "Pulls off payments, or taps one", "Confirms amount and payee", "Applies online, uploads grant", "Chooses how money is shared"] },
+  { lane: "App (frontstage)", note: "line of interaction", cells: ["Saves as she goes", "Explains each check", "Says which field failed", "Sheet: what this won't do", "Amount and payee, then hold to pay", "Two numbers: 5 or 14 weeks", "Shows what's left to do"] },
+  { lane: "Bereavement team (backstage)", note: "line of visibility", cells: ["Opens one case, assigns an adviser", "Reviews flagged checks", "Checks the register entry", "Cancels mandates, sends notices", "Pays funeral director", "Checks the grant", "Releases funds"] },
+  { lane: "Support", cells: ["Death Notification Service", "Fraud and ID checks", "GRO register", "Direct Debit scheme", "Funeral director", "Probate registry, HMRC", "Beneficiaries' banks"] },
 ];
 
 export function Blueprint() {
   return (
-    <Wide min={1100}>
-      <div className="grid text-[12px] leading-[1.4]" style={{ gridTemplateColumns: `150px repeat(${BP_STEPS.length}, 1fr)` }}>
+    <>
+    <Wide min={940}>
+      <div className="grid text-[12px] leading-[1.4]" style={{ gridTemplateColumns: `120px repeat(${BP_STEPS.length}, 1fr)` }}>
         <span />
         {BP_STEPS.map((s, i) => <p key={s} className="px-2 pb-3 text-[13px] font-semibold"><span style={{ color: K.ink2, ...TAB }}>{i + 1} </span>{s}</p>)}
         {BP_LANES.map((l) => (
@@ -334,13 +356,14 @@ export function Blueprint() {
               {l.note && <p className="text-[11px]" style={{ color: K.ink2 }}>{l.note}</p>}
             </div>
             {l.cells.map((c, i) => (
-              <p key={i} className="px-2 py-3" style={{ borderTop: l.note ? `1.5px dashed ${K.graphite}` : `1px solid ${K.rule}`, color: l.lane === "Tolu" ? K.ink : K.ink2, background: l.lane === "Bereavement team (backstage)" && i === 3 ? K.wash : undefined }}>{c}</p>
+              <p key={i} className="px-2 py-3" style={{ borderTop: l.note ? `1.5px dashed ${K.graphite}` : `1px solid ${K.rule}`, color: l.lane === "Tolu" ? K.ink : K.ink2, background: l.lane === "Bereavement team (backstage)" && i === 2 ? K.wash : undefined }}>{c}</p>
             ))}
           </div>
         ))}
       </div>
-      <Small>The shaded cell is the one that removes the most work: the certificate is checked against the register once, and every team reads the same case. Today that check happens separately in each department (Towers et al., 2023; FCA, 2025).</Small>
     </Wide>
+      <Small>The shaded cell is the one that removes the most work: the certificate is checked against the register once, and every team reads the same case. Today information given to one department often isn&rsquo;t shared with another (Towers et al., 2023; FCA, 2025).</Small>
+    </>
   );
 }
 
@@ -351,8 +374,8 @@ export function UserFlow() {
   type N = { id: string; x: number; y: number; t: string; kind?: "decision" | "end" | "warn" };
   const nodes: N[] = [
     { id: "a", x: 60, y: 30, t: "Tell us about a death" },
-    { id: "b", x: 60, y: 110, t: "Your role" },
-    { id: "c", x: 60, y: 190, t: "Who died, and their name" },
+    { id: "b", x: 60, y: 110, t: "Who died" },
+    { id: "c", x: 60, y: 190, t: "Your role, and their name" },
     { id: "d", x: 60, y: 270, t: "Have the certificate?", kind: "decision" },
     { id: "e", x: 330, y: 270, t: "File it once" },
     { id: "e2", x: 330, y: 350, t: "Couldn't read it", kind: "warn" },
@@ -361,7 +384,7 @@ export function UserFlow() {
     { id: "h", x: 600, y: 430, t: "Stop sheet" },
     { id: "i", x: 600, y: 510, t: "Stopped, undo for 14 days", kind: "end" },
     { id: "j", x: 60, y: 510, t: "Executor and verified?", kind: "decision" },
-    { id: "k", x: 330, y: 590, t: "Pay the funeral" },
+    { id: "k", x: 330, y: 510, t: "Pay the funeral" },
     { id: "l", x: 60, y: 590, t: "Ask for help", kind: "end" },
     { id: "m", x: 600, y: 590, t: "Probate timeline" },
   ];
@@ -379,7 +402,7 @@ export function UserFlow() {
             const x1 = sameCol ? A.x + NW / 2 : A.x + NW, y1 = sameCol ? A.y + NH : A.y + NH / 2;
             const x2 = sameCol ? B.x + NW / 2 : B.x, y2 = sameCol ? B.y : B.y + NH / 2;
             const back = B.x < A.x;
-            const path = a === "e" && b === "f" ? `M${A.x + 40},${A.y + NH} L${A.x + 40},${B.y - 24} L${B.x + NW / 2 + 24},${B.y - 24} L${B.x + NW / 2 + 24},${B.y}` : sameCol ? `M${x1},${y1} L${x2},${y2}` : back ? `M${A.x + NW / 2},${A.y + NH} L${A.x + NW / 2},${B.y + NH / 2} L${B.x + NW},${B.y + NH / 2}` : A.y === B.y ? `M${x1},${y1} L${x2},${y2}` : `M${A.x + NW / 2},${A.y + NH} L${A.x + NW / 2},${B.y + NH / 2} L${x2},${y2}`;
+            const path = a === "e" && b === "f" ? `M${A.x},${A.y + NH - 8} L${A.x - 24},${A.y + NH - 8} L${A.x - 24},${B.y - 24} L${B.x + NW / 2 + 24},${B.y - 24} L${B.x + NW / 2 + 24},${B.y}` : sameCol ? `M${x1},${y1} L${x2},${y2}` : back ? `M${A.x + NW / 2},${A.y + NH} L${A.x + NW / 2},${B.y + NH / 2} L${B.x + NW},${B.y + NH / 2}` : A.y === B.y ? `M${x1},${y1} L${x2},${y2}` : `M${A.x + NW / 2},${A.y + NH} L${A.x + NW / 2},${B.y + NH / 2} L${x2},${y2}`;
             return (
               <g key={i}>
                 <motion.path d={path} fill="none" stroke={K.graphite} strokeWidth={1.25} markerEnd="url(#lt-arr)"
@@ -397,7 +420,7 @@ export function UserFlow() {
           ))}
         </svg>
       </Wide>
-      <Small>Dashed pills are decisions. Nothing in the flow is a dead end: &ldquo;not yet&rdquo; on the certificate still leads to his accounts and everything that needs no proof.</Small>
+      <Small>Dashed pills are decisions. Nothing in the flow is a dead end: &ldquo;not yet&rdquo; on the certificate still leads to his accounts and what you can do without it.</Small>
     </div>
   );
 }
@@ -406,10 +429,10 @@ export function UserFlow() {
 
 export function IATree() {
   const tree: [string, string[]][] = [
-    ["Peter's accounts (home)", ["Current account, easy saver", "What's frozen and why"]],
-    ["Things to do", ["Regular payments → stop sheet", "Death certificate → filed once", "Funeral → pay the funeral director", "Probate → timeline and dates"]],
-    ["People", ["AI assistant, then a bereavement adviser", "Kunle, helper", "Who does what (bank, registry, family)"]],
-    ["Settings", ["Who died, and their name", "Notifications and reminders", "Your role and checks"]],
+    ["Accounts (home)", ["Balance and year mark", "Next up", "Where things are"]],
+    ["Payments", ["Four groups by who acts", "Stop sheet, one payment", "Pull off several at once"]],
+    ["Probate", ["What the grant changes", "What you'll need", "Where you are"]],
+    ["From home", ["Assistant, then a person", "Helper", "Who does what", "Certificate", "Funeral"]],
   ];
   return (
     <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -446,19 +469,19 @@ const WIRES: { v1: ReactNode; v1Label: string; final: string; why: string }[] = 
     v1Label: "v1 Home: photo, progress bar",
     v1: <><div className="mx-auto mt-2 h-[44px] w-[44px] rounded-full" style={{ background: "#D8D4CC" }} /><Box w="70%" h={12} /><Box w="40%" h={6} /><div className="mt-4 h-[8px] w-full rounded-full" style={{ background: "#ECE9E2" }}><div className="h-full w-[60%] rounded-full" style={{ background: "#6E6A62" }} /></div><p className="mt-1 text-[9px]" style={{ color: K.ink2 }}>60% complete</p>{[0, 1, 2, 3].map((i) => <div key={i} className="mt-2 rounded-[6px] p-2" style={{ boxShadow: `inset 0 0 0 1px #D8D4CC` }}><Box w="60%" h={7} mt={0} /><Box w="35%" h={5} mt={4} /></div>)}</>,
     final: "lt-home",
-    why: "Grief-related cues can hold attention (O'Connor & Arizmendi, 2014), and a percentage turns a death into a task to finish. The photo became opt-in, the bar became a list with dates.",
+    why: "Grief-related words slowed people with complicated grief (O'Connor & Arizmendi, 2014), and a percentage turns a death into a task to finish. The photo went, and the bar became a list of what's next.",
   },
   {
     v1Label: "v1 Verify: everything first",
     v1: <><Box w="80%" h={12} />{[0, 1, 2, 3, 4, 5].map((i) => <div key={i}><Box w="35%" h={5} mt={10} /><Box h={18} r={4} mt={3} /></div>)}<Box h={22} dark r={6} mt={14} /></>,
     final: "lt-verify",
-    why: "Asking for every document before anything else is the sludge the FCA warns about (FG22/5, 9.21). Checks became three tiers: see, stop, move money, each with what it unlocks.",
+    why: "Asking for every document before anything else is the sludge the FCA warns about (FG22/5, 9.21). Checks became three tiers: now, with the certificate, and after the grant, each with what it unlocks.",
   },
   {
     v1Label: "v1 Payments: flat list, toggles",
     v1: <><Box w="55%" h={12} />{[0, 1, 2, 3, 4, 5, 6].map((i) => <div key={i} className="mt-2 flex items-center justify-between"><div className="w-[60%]"><Box w="80%" h={7} mt={0} /><Box w="45%" h={5} mt={3} /></div><div className="h-[12px] w-[22px] rounded-full" style={{ background: i < 2 ? "#6E6A62" : "#D8D4CC" }} /></div>)}</>,
     final: "lt-payments",
-    why: "A toggle on every row hid the real question: who can act? The council tax and pension can't be stopped by the bank at all. Rows became four groups by who acts, and a tap opens a sheet.",
+    why: "A toggle on every row hid the real question: who can act? The pension is money coming in, and council tax is better closed by telling the council than by stopping the payment. Rows became four groups by who acts, and a tap opens a sheet.",
   },
   {
     v1Label: "v1 Stop: “Are you sure?”",
@@ -497,18 +520,18 @@ export function Iterations() {
 /* ── Heuristic evaluation of my own design ── */
 
 const HEUR: { h: string; finding: string; sev: number; status: "Fixed" | "Open" | "Holds" }[] = [
-  { h: "Visibility of system status", finding: "Every task shows a status shape and the next date. Nothing waits without saying until when.", sev: 0, status: "Holds" },
+  { h: "Visibility of system status", finding: "Finished tasks show a tick and a date. Waits show how long they usually take, including the registry's.", sev: 0, status: "Holds" },
   { h: "Match with the real world", finding: "The assistant said “I'm sorry about your dad” to everyone. Who died is now the second screen, and it sets the words, the names offered and the no-will rules.", sev: 3, status: "Fixed" },
-  { h: "Match with the real world", finding: "“Death Notification Service” appeared with no explanation. Added: “which tells many companies at once”.", sev: 2, status: "Fixed" },
+  { h: "Match with the real world", finding: "“Death Notification Service” appeared with no explanation. Replaced with what happens: we send each company a notice of death.", sev: 2, status: "Fixed" },
   { h: "User control and freedom", finding: "“Undo” on the stop result closed the sheet but didn't undo. It now reverses the stop.", sev: 3, status: "Fixed" },
   { h: "Consistency and standards", finding: "Tapping a stopped payment offered to stop it again. It now opens the result, with Undo.", sev: 2, status: "Fixed" },
   { h: "Consistency and standards", finding: "Choosing “Dad” on the naming screen didn't carry through. Now every screen, button and message uses the chosen name; legal letters keep the full name.", sev: 2, status: "Fixed" },
-  { h: "Error prevention", finding: "The funeral payment puts the amount and payee on the button, the only irreversible step.", sev: 0, status: "Holds" },
+  { h: "Error prevention", finding: "The funeral payment shows the amount, the payee and what's left, then asks for a press and hold. It's the only irreversible step.", sev: 0, status: "Holds" },
   { h: "Recognition rather than recall", finding: "“That's enough for today” saves where you are and says where you'll start.", sev: 0, status: "Holds" },
   { h: "Flexibility and efficiency", finding: "No search on payments: fine for 10, breaks for someone with 40. Added a search field that opens folded groups when they match.", sev: 2, status: "Fixed" },
   { h: "Aesthetic and minimalist design", finding: "Payments was the wordiest screen without a sheet open. The two groups the bank handles for you now fold to one line each.", sev: 1, status: "Fixed" },
   { h: "Help users recover from errors", finding: "A blurry certificate names the field that failed and keeps everything else.", sev: 0, status: "Holds" },
-  { h: "Help and documentation", finding: "A way to reach a person was on every screen, but nothing said when they'd reply. It now says: within a working day.", sev: 2, status: "Fixed" },
+  { h: "Help and documentation", finding: "You could reach a person from several screens, but nothing said when they'd reply. It now says: within a working day.", sev: 2, status: "Fixed" },
 ];
 
 export function Heuristics() {
@@ -516,7 +539,7 @@ export function Heuristics() {
   return (
     <div>
       <div className="mb-6 flex flex-wrap gap-8">
-        {[[HEUR.length, "checks against Nielsen's 10"], [fixed, "problems fixed"], [open, "still open"]].map(([v, l]) => (
+        {[[HEUR.length, "checks against Nielsen's 10"], [fixed, "problems fixed"], [open, "open from this pass"]].map(([v, l]) => (
           <div key={l}><p className="text-[32px] tracking-[-0.03em]" style={TAB}>{v}</p><p className="text-[13px]" style={{ color: K.ink2 }}>{l}</p></div>
         ))}
       </div>
@@ -535,7 +558,7 @@ export function Heuristics() {
           ))}
         </div>
       </Wide>
-      <Small>Severity on Nielsen&rsquo;s 0–4 scale. One evaluator (me), so this finds problems but can&rsquo;t rank them reliably; Nielsen recommends three to five evaluators.</Small>
+      <Small>Severity on Nielsen&rsquo;s 0–4 scale. This pass came before the colour fields and pull-off payments, which still need one. One evaluator (me), so this finds problems but can&rsquo;t rank them reliably; Nielsen recommends three to five evaluators.</Small>
     </div>
   );
 }
@@ -545,7 +568,7 @@ export function Heuristics() {
 export function Walkthrough() {
   const Q = ["Will they try to do this?", "Will they see the control?", "Will they link it to their goal?", "Will they see progress?"];
   const steps: { s: string; a: ("y" | "p" | "n")[]; note: string }[] = [
-    { s: "From home, open Regular payments", a: ["y", "y", "y", "y"], note: "The row says “£418.81 a month still going out”, the same number the next screen leads with." },
+    { s: "From home, open Regular payments", a: ["y", "y", "y", "y"], note: "The row says “9 still going out, £418.81 a month”, the same number the next screen leads with." },
     { s: "Find Sky in “We can stop these”", a: ["y", "y", "p", "y"], note: "Someone may expect to stop Aviva too. The group note says the bank will tell those companies instead." },
     { s: "Tap Sky", a: ["y", "y", "y", "y"], note: "The sheet repeats the amount and the date it won't be taken." },
     { s: "Read what this won't do, then confirm", a: ["p", "y", "y", "y"], note: "Risk: stopping read as cancelling the Sky contract. The sheet says it won't, and that Sky gets a notice of death." },
@@ -622,7 +645,7 @@ export function Readability() {
           </div>
         </div>
       </div>
-      <Small>Flesch Reading Ease of each screen&rsquo;s prose (lines of six words or more), from the rendered screens. &ldquo;Who does what&rdquo; is all labels, so it isn&rsquo;t scored. The shaded band, 60–80, is plain English; higher is easier. One screen falls below it, &ldquo;Enough for today&rdquo;, because &ldquo;Apply for probate&rdquo; and &ldquo;reminder&rdquo; carry a lot of syllables in very few words. Syllables are counted with a heuristic, so treat scores as ±5. Script: docs/case-studies/last-things/scripts/readability.py.</Small>
+      <Small>Flesch Reading Ease of each screen&rsquo;s prose (lines of six words or more), from the rendered screens. &ldquo;Who does what&rdquo; is all labels, so it isn&rsquo;t scored. The shaded band, 60–80, is plain English; higher is easier. One screen falls below it, &ldquo;Enough for today&rdquo;, because only two short sentences are scored, so a few longer words weigh heavily. Five screens share the payments list, so they score alike and pull the median up. Syllables are counted with a heuristic, so treat scores as ±5. Script: docs/case-studies/last-things/scripts/readability.py.</Small>
     </div>
   );
 }
@@ -631,12 +654,12 @@ export function Readability() {
 
 export function Access() {
   const rows: [string, string, string, string][] = [
-    ["Body text, ink on white", "17.2 : 1", "4.5 : 1", "Pass"],
-    ["Secondary text", "6.8 : 1", "4.5 : 1", "Pass"],
-    ["Green, done and stopped", "7.3 : 1", "4.5 : 1", "Pass"],
-    ["Amber, needs you", "5.4 : 1", "4.5 : 1", "Pass"],
-    ["Graphite rings and chevrons (not text)", "3.7 : 1", "3 : 1", "Pass"],
-    ["Smallest tap target", "44 pt", "44 pt", "Pass"],
+    ["Body text, ink on white", "17.9 : 1", "4.5 : 1", "Pass"],
+    ["Secondary text on white", "9.2 : 1", "4.5 : 1", "Pass"],
+    ["Secondary text on the colour fields, worst case", "4.5 : 1", "4.5 : 1", "Pass"],
+    ["Green, done and stopped", "5.3 : 1", "4.5 : 1", "Pass"],
+    ["Rings and chevrons (not text)", "9.2 : 1", "3 : 1", "Pass"],
+    ["Smallest tap target", "24 × 44 pt, card dots", "24 × 24 pt", "Pass"],
     ["Status without colour", "Shape per state", "Not colour alone", "Pass"],
     ["Reduced motion", "Fades replace slides", "Respect the setting", "Pass"],
     ["Dynamic Type at 200%", "Not tested", "Must reflow", "Open"],
@@ -671,7 +694,7 @@ export function TestPlan() {
           ["Who", "6 to 8 adults who acted as executor or next of kin, bereaved 6 to 24 months ago, never in the first weeks. Recruited through a bereavement charity, with a mix of digital confidence, including two who'd normally use the phone."],
           ["How", "Remote, moderated, 45 minutes, think-aloud on the prototype with sample data. No real accounts, no recording of faces."],
           ["Measures", "Task success, time on task, errors, the Single Ease Question after each task, and one trust item: “I'd trust this with their money” (1–7)."],
-          ["Care", "University ethics approval. A distress check before and after (0–10); a rise of 2 or more ends the session. Opt-out at every step, a debrief, and Cruse and Samaritans details at the end."],
+          ["Care", "Would need university ethics approval first. A distress check before and after (0–10); a rise of 2 or more ends the session. Opt-out at every step, a debrief, and Cruse and Samaritans details at the end."],
         ].map(([k, v]) => <div key={k}><p className="font-semibold">{k}</p><p className="mt-1" style={{ color: K.ink2 }}>{v}</p></div>)}
       </div>
       <div>

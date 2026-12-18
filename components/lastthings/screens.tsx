@@ -24,7 +24,7 @@ import { PEOPLE, WHEEL, ageOf, tell, type Person, type Rel } from "./people";
 import { Field, JOB, JobReel, RubReveal, Steps, ownHue, type Hue, type Job } from "./field";
 import { PullApart } from "./pull";
 import { Company, Face, RELATIVES, hasMark, type Relative } from "./marks";
-import { GRANT_DATE, GrantRuler, RelationWheel, YearMark } from "./craft";
+import { grantDate, GrantRuler, RelationWheel, YearMark } from "./craft";
 import {
   ChevronLeft, X, Search, ChevronRight, ChevronDown, ChevronsDown, Check, Camera, Keyboard, Mail, Phone as PhoneIcon, User, FileText,
   ScrollText, MapPin, Landmark, Lock, Users, MessageCircle, Repeat, Clock, ArrowUpRight, Copy, CalendarDays, Undo2,
@@ -39,7 +39,7 @@ export const EASE_IN_OUT = [0.77, 0, 0.175, 1] as const;
 export const EASE_DRAWER = [0.32, 0.72, 0, 1] as const;
 
 type Theme = { page: string; group: string; edge: string; line: string; text: string; muted: string; accent: string; in: string; out: string; needs: string; btnBg: string; btnFg: string; outline: string; dark: boolean };
-const LIGHT: Theme = { page: "#FFFFFF", group: "#FFFFFF", edge: "#E8E8E8", line: "rgba(0,0,0,.07)", text: "#171717", muted: "rgba(20,20,22,.64)", accent: "#171717", in: "#1F7A4D", out: "#111214", needs: "#A4500B", btnBg: "#171717", btnFg: "#FFFFFF", outline: "rgba(0,0,0,.14)", dark: false };
+const LIGHT: Theme = { page: "#FFFFFF", group: "#FFFFFF", edge: "#E8E8E8", line: "rgba(0,0,0,.07)", text: "#171717", muted: "rgba(20,20,22,.78)", accent: "#171717", in: "#1F7A4D", out: "#111214", needs: "#A4500B", btnBg: "#171717", btnFg: "#FFFFFF", outline: "rgba(0,0,0,.14)", dark: false };
 const DARK: Theme = { page: "#111214", group: "#111214", edge: "rgba(255,255,255,.12)", line: "rgba(255,255,255,.08)", text: "#F4F4F5", muted: "rgba(244,244,245,.6)", accent: "#F4F4F5", in: "#4CC38A", out: "#F4F4F5", needs: "#F0B46A", btnBg: "#E8E8EA", btnFg: "#111214", outline: "rgba(255,255,255,.18)", dark: true };
 const ThemeCtx = createContext<Theme>(LIGHT);
 const useT = () => useContext(ThemeCtx);
@@ -80,8 +80,8 @@ export const P = {
   died: "28 November 2026",
   you: "Tolu",
   current: "£5,212.80",
-  saver: "£9,000.00",
-  total: "£14,212.80",
+  saver: "£54,000.00",
+  total: "£59,212.80",
   funeral: "£4,180.00",
   funeralHome: "Hartley & Sons",
 };
@@ -94,9 +94,9 @@ export const PAYMENTS: Pay[] = [
   { id: "rnli", name: "RNLI", how: "Direct Debit, monthly on the 1st", amt: 10, next: "1 Jan", group: "stop" },
   { id: "aviva", name: "Aviva home insurance", how: "Direct Debit, monthly on the 9th", amt: 52.4, next: "9 Jan", group: "tell" },
   { id: "ee", name: "EE", how: "Direct Debit, monthly on the 12th", amt: 18, next: "12 Jan", group: "tell" },
-  { id: "tvl", name: "TV Licence", how: "Direct Debit, monthly on the 15th", amt: 13.25, next: "15 Jan", group: "tell" },
+  { id: "tvl", name: "TV Licence", how: "Direct Debit, monthly on the 15th", amt: 13.25, next: "15 Dec", group: "tell" },
   { id: "council", name: "Lewisham council tax", how: "Direct Debit, monthly on the 1st", amt: 142.18, next: "1 Jan", group: "tuo" },
-  { id: "pension", name: "State Pension", how: "Paid in every 4 weeks", amt: 230.25, next: "22 Dec", group: "tuo", credit: true },
+  { id: "pension", name: "State Pension", how: "Paid in every 4 weeks", amt: 739.6, next: "22 Dec", group: "tuo", credit: true },
   { id: "bola", name: "Bola Adeyemi", how: "Standing order, monthly on the 25th", amt: 100, next: "25 Dec", group: "family" },
 ];
 const outgoing = PAYMENTS.filter((p) => !p.credit);
@@ -168,7 +168,7 @@ function Round({ children, onClick, label }: { children: ReactNode; onClick?: ()
   return (
     <motion.button whileTap={{ scale: 0.94 }} transition={{ duration: 0.12, ease: EASE_OUT }} onClick={onClick} aria-label={label}
       className="flex shrink-0 items-center justify-center rounded-full [-webkit-tap-highlight-color:transparent]"
-      style={{ width: 40, height: 40, color: t.text }}>
+      style={{ width: 44, height: 44, color: t.text }}>
       {children}
     </motion.button>
   );
@@ -178,7 +178,7 @@ function Round({ children, onClick, label }: { children: ReactNode; onClick?: ()
 const BAR = 62, TOP = 12;
 function Bar({ left, title, right }: { left?: ReactNode; title?: ReactNode; right?: ReactNode }) {
   return (
-    <div data-bar className="relative flex shrink-0 items-end justify-between" style={{ height: BAR, padding: "0 10px 8px" }}>
+    <div data-bar className="relative flex shrink-0 items-end justify-between" style={{ height: BAR, padding: "0 8px 6px" }}>
       <div className="flex" style={{ minWidth: 40 }}>{left}</div>
       {title && <div className="absolute flex items-center justify-center whitespace-nowrap" style={{ left: 64, right: 64, bottom: 8, height: 40, fontSize: 17, lineHeight: "22px", fontWeight: 600 }}>{title}</div>}
       <div className="flex items-center justify-end" style={{ gap: 2, minWidth: 40, minHeight: 40 }}>{right}</div>
@@ -247,7 +247,7 @@ function Amount({ value, size = 44, color }: { value: number; size?: number; col
     <span role="text" aria-label={s} className="inline-flex" style={{ ...TAB, fontSize: size, fontWeight: 700, letterSpacing: "-0.035em", lineHeight: 1, color, whiteSpace: "nowrap" }}>
       {chars.map((ch, i) => {
         const k = `${chars.length - i}`;
-        const soft = size >= 28 && i >= chars.length - 3 ? 0.5 : 1;
+        const soft = size >= 28 && i >= chars.length - 3 ? 0.62 : 1;
         if (!/\d/.test(ch)) return <span key={k + ch} aria-hidden style={{ opacity: soft }}>{ch}</span>;
         const d = Number(ch);
         return (
@@ -396,7 +396,7 @@ function Chip({ children, onClick, on }: { children: ReactNode; onClick?: () => 
 function Toggle({ on, onClick, label }: { on: boolean; onClick?: () => void; label: string }) {
   const t = useT();
   return (
-    <button role="switch" aria-checked={on} aria-label={label} onClick={onClick} className="relative shrink-0 rounded-full" style={{ width: 51, height: 31, background: on ? t.in : t.dark ? "#3A3B41" : "#DCDCDF", transition: "background .2s" }}>
+    <button role="switch" aria-checked={on} aria-label={label} onClick={onClick} className="relative shrink-0 rounded-full after:absolute after:-inset-[7px] after:content-['']" style={{ width: 51, height: 31, background: on ? t.in : t.dark ? "#3A3B41" : "#DCDCDF", transition: "background .2s" }}>
       <span className="absolute left-[2px] top-[2px] rounded-full bg-white" style={{ width: 27, height: 27, transform: `translateX(${on ? 20 : 0}px)`, boxShadow: "0 2px 4px rgba(0,0,0,.18)", transition: "transform .2s cubic-bezier(0.23, 1, 0.32, 1)" }} />
     </button>
   );
@@ -444,7 +444,7 @@ function Tabs({ on }: { on: "home" | "payments" | "probate" }) {
     <nav aria-label="Sections" className="absolute inset-x-0 flex items-center justify-around" style={{ bottom: 0, height: 50 + SAFE_BOTTOM, paddingBottom: SAFE_BOTTOM - 4, zIndex: 15, background: t.page, borderTop: `1px solid ${t.line}` }}>
       {tabs.map(({ k, I, label }) => (
         <button key={k} onClick={() => go(k)} aria-label={label} aria-current={on === k ? "page" : undefined} className="flex items-center justify-center rounded-full transition-colors duration-150"
-          style={{ width: 88, height: 38, color: on === k ? t.text : t.muted, opacity: on === k ? 1 : 0.75 }}>
+          style={{ width: 88, height: 44, color: on === k ? t.text : t.muted, opacity: on === k ? 1 : 0.75 }}>
           <I size={23} strokeWidth={on === k ? 2.3 : 1.8} />
         </button>
       ))}
@@ -654,7 +654,7 @@ function NamingBody() {
               <span className="block truncate" style={{ fontSize: 17, lineHeight: "22px", fontWeight: 600 }}>{shown}&rsquo;s accounts</span>
               <span className="block" style={{ fontSize: 14, color: t.muted }}>Frozen on 2 Dec</span>
             </span>
-            <span style={{ ...TAB, fontSize: 17, fontWeight: 600 }}>£14,212.80</span>
+            <span style={{ ...TAB, fontSize: 17, fontWeight: 600 }}>{P.total}</span>
           </div>
           <div style={{ padding: "0 16px" }}>
             <div style={{ borderTop: `1px solid ${t.line}`, padding: "14px 0" }}>
@@ -690,6 +690,7 @@ function VerifyBody() {
   const t = useT();
   const say = useNamed();
   const own = useOwnHue();
+  const noWill = useNoWill();
   const reduce = useReducedMotion();
   const live = useContext(LiveContext);
   const [at, setAt] = useState(0);
@@ -704,7 +705,7 @@ function VerifyBody() {
   const tiers = [
     { id: "now", hue: own, icon: <Check size={22} strokeWidth={2.6} />, title: "Now", need: "With what you've told us", can: ["Freeze {his} cards", "See {his} accounts with us", "Stop post in {his} name"] },
     { id: "next", hue: JOB.cert, icon: <FileText size={22} strokeWidth={2.1} />, title: "With the certificate", need: "And your ID", can: ["Stop payments and tell companies", "Pay the funeral director", "Get a probate valuation"] },
-    { id: "later", hue: JOB.probate, icon: <Scale size={22} strokeWidth={2.1} />, title: say("After {grant}"), need: "About 5 weeks from when you apply", can: ["Pay out what's left", "Close {his} accounts"] },
+    { id: "later", hue: JOB.probate, icon: <Scale size={22} strokeWidth={2.1} />, title: say("After {grant}"), need: `About ${noWill ? "10" : "5"} weeks from when you apply`, can: ["Pay out what's left", "Close {his} accounts"] },
   ];
   const talk = [
     { I: MessageCircle, t: "Message", s: "Within a day", go: true },
@@ -735,7 +736,7 @@ function VerifyBody() {
       </div>
       <Actions>
         <Btn kind="line" onClick={() => go("home")}>Not yet</Btn>
-        <Btn onClick={() => go("home")}>Add certificate</Btn>
+        <Btn onClick={() => go("cert")}>Add certificate</Btn>
       </Actions>
     </>
   );
@@ -809,7 +810,7 @@ function NextUp({ cards }: { cards: Card[] }) {
       </div>
       <div className="flex items-center justify-center" style={{ gap: 2, marginTop: 4 }}>
         {cards.map((c, k) => (
-          <button key={c.id} onClick={() => to(k)} aria-label={`Card ${k + 1} of ${cards.length}`} aria-current={k === i ? "true" : undefined} className="flex items-center justify-center" style={{ width: 22, height: 22 }}>
+          <button key={c.id} onClick={() => to(k)} aria-label={`Card ${k + 1} of ${cards.length}`} aria-current={k === i ? "true" : undefined} className="flex items-center justify-center" style={{ width: 24, height: 44, margin: "-11px 0" }}>
             <motion.span className="block rounded-full" initial={false} animate={{ width: k === i ? 16 : 6, background: k === i ? c.hue.top : "rgba(138,139,144,.35)" }} transition={{ duration: 0.25, ease: EASE_OUT }} style={{ height: 6 }} />
           </button>
         ))}
@@ -835,9 +836,9 @@ function HomeBody({ certProp, later }: { certProp: boolean; later: boolean }) {
   const own = useOwnHue();
   const cards: Card[] = [
     ...(!certDone ? [{ id: "cert", hue: JOB.cert, I: Camera, title: "Add the death certificate", sub: named("A photo is fine. Then you can stop {his} payments."), cta: "Add a photo", to: "cert" as Step }] : []),
-    ...(!paid ? [{ id: "fun", hue: JOB.funeral, I: Flower2, title: `Pay ${P.funeralHome}`, sub: named("£4,180.00 by Friday, straight from {his} account. No probate needed."), cta: "Review payment", to: "funeral" as Step }] : []),
-    ...(left ? [{ id: "pay", hue: JOB.pay, I: Repeat, title: left === 1 ? "1 payment to stop" : `${left} payments to stop`, sub: `${gbp(out)} a month still trying to leave. Pull off the ones to stop.`, cta: "See payments", to: "payments" as Step }] : []),
-    { id: "prob", hue: JOB.probate, I: Scale, title: "Apply for probate", sub: noWill ? "With no will, you apply for letters of administration. About 5 weeks." : "Your valuation is ready. Most grants take about 5 weeks.", cta: "See the steps", to: "probate" },
+    ...(!paid ? [{ id: "fun", hue: JOB.funeral, I: Flower2, title: `Pay ${P.funeralHome}`, sub: certDone ? named("£4,180.00 by Friday, straight from {his} account. No probate needed.") : "£4,180.00 by Friday. We need the certificate first, not probate.", cta: certDone ? "Review payment" : "Add certificate", to: (certDone ? "funeral" : "cert") as Step }] : []),
+    ...(left ? [{ id: "pay", hue: JOB.pay, I: Repeat, title: left === 1 ? "1 payment to stop" : `${left} payments to stop`, sub: `${gbp(out)} a month was still set to leave. ${certDone ? "Pull off the ones to stop." : "Add the certificate to stop them."}`, cta: "See payments", to: "payments" as Step }] : []),
+    { id: "prob", hue: JOB.probate, I: Scale, title: "Apply for probate", sub: `${noWill ? "With no will, you apply for letters of administration." : certDone ? "Your valuation is ready." : "Add the certificate and we'll value the accounts."} About ${noWill ? "10" : "5"} weeks on average.`, cta: "See the steps", to: "probate" },
     { id: "help", hue: own, I: UserPlus, title: `Let ${person.helper} help`, sub: "A separate sign-in, so you don't share passwords.", cta: "Invite", to: "helper" },
   ];
   const chev = <ChevronRight size={18} strokeWidth={2} color={t.muted} />;
@@ -853,12 +854,12 @@ function HomeBody({ certProp, later }: { certProp: boolean; later: boolean }) {
         <div className="flex flex-col items-center text-center">
           <Mark size={336} onYear={setYear}>
             <p className="flex items-center" style={{ gap: 6, fontSize: 16, fontWeight: 600 }}><Nm />&rsquo;s accounts <Lock size={14} strokeWidth={2} color={t.muted} aria-label="Frozen" /></p>
-            <div style={{ marginTop: 10 }}><Amount value={paid ? 10032.8 : 14212.8} size={39} color={t.text} /></div>
+            <div style={{ marginTop: 10 }}><Amount value={paid ? 55032.8 : 59212.8} size={39} color={t.text} /></div>
             <p style={{ fontSize: 14, lineHeight: "19px", color: t.muted, marginTop: 8, ...TAB }}>{year === null ? `${person.born} to 2026` : year === person.born ? `${year}, born` : `${year}, age ${year - person.born}`}</p>
           </Mark>
           <p style={{ fontSize: 14, color: t.muted, marginTop: -2 }}>Frozen on 2 Dec. Nothing leaves without you.</p>
         </div>
-        <Section style={{ marginTop: 18 }} right={<button onClick={() => go("who")} className={PRESS} style={{ fontSize: 14, color: t.muted, minHeight: 26 }}>Who does what</button>}>Next up</Section>
+        <Section style={{ marginTop: 18 }} right={<button onClick={() => go("who")} className={PRESS} style={{ fontSize: 14, color: t.muted, minHeight: 44, margin: "-9px 0" }}>Who does what</button>}>Next up</Section>
         <div><NextUp key={cards.map((c) => c.id).join()} cards={cards} /></div>
         <Section style={{ marginTop: 22 }}>Where things are</Section>
         <div className="flex flex-col">
@@ -866,10 +867,10 @@ function HomeBody({ certProp, later }: { certProp: boolean; later: boolean }) {
             sub={certDone ? "Added 12 Dec" : "Then you can stop payments"} right={certDone ? chev : <span style={{ fontSize: 14, color: t.muted }}>Not added</span>} />
           <HomeRow onClick={() => go("payments")} avatar={<Avatar hue={JOB.pay} icon={<Repeat size={18} strokeWidth={1.8} />} />} title="Regular payments"
             sub={`${outgoing.length - stopped.length} still going out`} right={<span className="text-right"><Amount value={out} size={17} color={t.text} /><span className="block" style={{ fontSize: 13, color: t.muted, marginTop: 3 }}>a month</span></span>} />
-          <HomeRow onClick={() => go("funeral")} avatar={<Avatar hue={JOB.funeral} done={paid} icon={<Flower2 size={18} strokeWidth={1.8} />} />} title="Funeral"
+          <HomeRow onClick={() => go(certDone || paid ? "funeral" : "cert")} avatar={<Avatar hue={JOB.funeral} done={paid} icon={<Flower2 size={18} strokeWidth={1.8} />} />} title="Funeral"
             sub={paid ? `Paid ${P.funeralHome}, 14 Dec` : named(`Pay ${P.funeralHome} from {his} account`)}
             right={<span className="text-right" style={TAB}><span className="block" style={{ fontSize: 17, color: paid ? t.out : t.text }}>{paid ? "−£4,180.00" : "£4,180.00"}</span><span className="block" style={{ fontSize: 13, color: t.muted, marginTop: 3 }}>{paid ? "Sent" : "Due Friday"}</span></span>} />
-          <HomeRow onClick={() => go("probate")} avatar={<Avatar hue={JOB.probate} icon={<Scale size={18} strokeWidth={1.8} />} />} title="Probate" sub="Waiting for you to apply" right={chev} />
+          <HomeRow onClick={() => go("probate")} avatar={<Avatar hue={JOB.probate} icon={<Scale size={18} strokeWidth={1.8} />} />} title="Probate" sub={`About ${noWill ? "10" : "5"} weeks once you apply`} right={chev} />
         </div>
         <div style={{ marginTop: 10 }}><Human /></div>
       </div>
@@ -971,11 +972,13 @@ function PaymentsBody({ stopped: initial = [], sheet: initialSheet = null, sheet
   const sheet = live ? live.sheet : initialSheet;
   const groups: { g: Pay["group"]; title: string; note?: string }[] = [
     { g: "stop", title: "We can stop these" },
-    { g: "tell", title: "We'll tell these companies", note: "Using the Death Notification Service, which tells many companies at once. They'll write to you." },
+    { g: "tell", title: "We'll tell these companies", note: "We'll send each one a notice of death, so you don't have to. They'll write to you." },
     { g: "tuo", title: "Tell Us Once covers these", note: "Tell Us Once is the free government service the registrar told you about. One call tells the council, HMRC and the pension and benefits offices." },
     { g: "family", title: "Check with family first" },
   ];
-  const tap = (p: Pay) => { if (p.group === "stop" || p.group === "family") live?.setSheet(p.id); };
+  const go = useGo();
+  const needsCert = !!live && !live.cert; // stopping needs the certificate, so without it every way in leads there
+  const tap = (p: Pay) => { if (needsCert && !stopped.includes(p.id)) { go("cert"); return; } if (p.group === "stop" || p.group === "family") live?.setSheet(p.id); };
   const payments = usePayments();
   const [pulling, setPulling] = useState(pull);
   const [toast, setToast] = useState<string | null>(null);
@@ -993,11 +996,11 @@ function PaymentsBody({ stopped: initial = [], sheet: initialSheet = null, sheet
       <div className={scroll} style={{ paddingBottom: 90 }}>
         <div className="flex flex-col items-center text-center" style={{ padding: `${TOP}px 24px 0` }}>
           <Amount value={monthlyOut(stopped)} size={56} />
-          <p style={{ fontSize: 15, lineHeight: "21px", color: t.muted, marginTop: 10, maxWidth: 300 }}>a month still going out of <Nm />&rsquo;s account. Nothing leaves while it&rsquo;s frozen, but each one keeps trying.</p>
+          <p style={{ fontSize: 15, lineHeight: "21px", color: t.muted, marginTop: 10, maxWidth: 300 }}>a month was set to leave <Nm />&rsquo;s account. It&rsquo;s frozen, so nothing does. Choose what should stop for good.</p>
           {canPull.length > 0 && (
-            <motion.button whileTap={{ scale: 0.97 }} transition={{ duration: 0.12, ease: EASE_OUT }} onClick={() => setPulling(true)} className="flex items-center rounded-full" style={{ marginTop: 16, height: 44, padding: "0 18px 0 8px", gap: 10, background: t.btnBg, color: t.btnFg, fontSize: 15, fontWeight: 600 }}>
+            <motion.button whileTap={{ scale: 0.97 }} transition={{ duration: 0.12, ease: EASE_OUT }} onClick={() => (needsCert ? go("cert") : setPulling(true))} className="flex items-center rounded-full" style={{ marginTop: 16, height: 44, padding: "0 18px 0 8px", gap: 10, background: t.btnBg, color: t.btnFg, fontSize: 15, fontWeight: 600 }}>
               <span className="flex">{canPull.slice(0, 3).map((p, k) => <span key={p.id} className="rounded-full" style={{ marginLeft: k ? -9 : 0, boxShadow: `0 0 0 2px ${t.btnBg}` }}><Company name={p.name} size={28} /></span>)}</span>
-              Stop payments
+              {needsCert ? "Add certificate to stop these" : "Stop payments"}
             </motion.button>
           )}
         </div>
@@ -1006,7 +1009,7 @@ function PaymentsBody({ stopped: initial = [], sheet: initialSheet = null, sheet
             <Search size={17} strokeWidth={2} color={t.muted} aria-hidden />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${payments.length} payments`} aria-label="Search payments" enterKeyHint="search"
               className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-[#6E6F76]" style={{ fontSize: 16, color: t.text }} />
-            {q && <button onClick={() => setQ("")} aria-label="Clear search" className="flex items-center justify-center" style={{ width: 28, height: 28 }}><X size={16} strokeWidth={2.2} color={t.muted} /></button>}
+            {q && <button onClick={() => setQ("")} aria-label="Clear search" className="flex items-center justify-center" style={{ width: 44, height: 44, marginRight: -10 }}><X size={16} strokeWidth={2.2} color={t.muted} /></button>}
           </label>
         </div>
         {shown === 0 && <p style={{ padding: "16px 20px", fontSize: 15, color: t.muted }}>No payments match &ldquo;{q}&rdquo;.</p>}
@@ -1025,7 +1028,7 @@ function PaymentsBody({ stopped: initial = [], sheet: initialSheet = null, sheet
               </div>
               {!expanded && (
                 <div style={{ padding: "4px 16px 0" }}>
-                  <button onClick={() => setOpen((o) => [...o, g.g])} aria-expanded={false} className={`flex items-center rounded-full ${PRESS}`} style={{ height: 34, padding: "0 12px 0 14px", gap: 4, ...surf(t), fontSize: 14, fontWeight: 600 }}>
+                  <button onClick={() => setOpen((o) => [...o, g.g])} aria-expanded={false} className={`flex items-center rounded-full ${PRESS}`} style={{ height: 44, padding: "0 14px 0 16px", gap: 4, ...surf(t), fontSize: 14, fontWeight: 600 }}>
                     Show all {items.length} <ChevronDown size={15} strokeWidth={2} />
                   </button>
                 </div>
@@ -1085,7 +1088,7 @@ function PullSheet({ list, total, demo, onClose, onStop }: { list: Pay[]; total:
             <p style={{ fontSize: 24, lineHeight: "29px", fontWeight: 700, letterSpacing: "-0.025em" }}>Stop payments</p>
             <p style={{ fontSize: 15, lineHeight: "20px", color: t.muted, marginTop: 3 }}>Pull off anything that should stop</p>
           </div>
-          <button onClick={onClose} aria-label="Close" className={`flex items-center justify-center rounded-full ${PRESS}`} style={{ width: 36, height: 36, background: t.group }}><X size={18} strokeWidth={2.4} /></button>
+          <button onClick={onClose} aria-label="Close" className={`flex items-center justify-center rounded-full ${PRESS}`} style={{ width: 44, height: 44, marginTop: -4, background: t.group }}><X size={18} strokeWidth={2.4} /></button>
         </div>
         <PullApart drops={drops} off={off} setOff={setOff} demo={demo} center={
           <div className="flex flex-col items-center" style={{ width: 130 }}>
@@ -1099,6 +1102,7 @@ function PullSheet({ list, total, demo, onClose, onStop }: { list: Pay[]; total:
             className="flex w-full items-center justify-center rounded-full" style={{ height: 58, gap: 8, fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em", background: some ? "#fff" : t.group, color: some ? "#111214" : t.muted, transition: "background .25s, color .25s" }}>
             {some ? <>Stop {off.length} <Amount value={saved} size={18} /></> : "Pull one off"}
           </motion.button>
+          <p className="text-center" style={{ fontSize: 13, lineHeight: "18px", color: t.muted, marginTop: 10 }}>Accounts with them stay open. We&rsquo;ll send each a notice of death. Undo for 14 days.</p>
         </div>
       </motion.div>
     </>
@@ -1118,7 +1122,7 @@ function StopSheet({ id, done: initialDone = false }: { id: string; done?: boole
   const say = useNamed();
   const family = p.group === "family";
   const kind = p.how.split(",")[0];
-  const last = p.id === "spotify" ? "19 Nov" : p.id === "bola" ? "25 Nov" : "3 Nov";
+  const last = p.id === "spotify" ? "19 Nov" : p.id === "bola" ? "25 Nov" : p.id === "gym" ? "6 Nov" : p.id === "rnli" ? "1 Dec" : "3 Nov";
   // The sheet's height follows its content (ask → result), measured, so the top edge glides instead of jumping.
   const body = useRef<HTMLDivElement>(null);
   const [h, setH] = useState<number | "auto">("auto");
@@ -1217,11 +1221,11 @@ function CertBody() {
           <Row icon={<ShieldCheck size={16} strokeWidth={1.8} />} label="Status" value="Checked" valueColor={t.in} />
         </Group>
         {/* A death certificate has to say how someone died. Nobody filing paperwork should have to walk into it. */}
-        <Section style={{ marginTop: 18 }} right={<button onClick={() => setCause(!cause)} aria-expanded={cause} className={PRESS} style={{ minHeight: 32, fontSize: 15, fontWeight: 600 }}>{cause ? "Cover it" : "Show"}</button>}>Cause of death</Section>
+        <Section style={{ marginTop: 18 }} right={<button onClick={() => setCause(!cause)} aria-expanded={cause} className={PRESS} style={{ minHeight: 44, margin: "-9px 0", fontSize: 15, fontWeight: 600 }}>{cause ? "Cover it" : "Show"}</button>}>Cause of death</Section>
         <RubReveal cover="Covered. Rub to read it" open={cause} setOpen={setCause} hue={JOB.cert} demo={!live}>
           <span style={{ fontSize: 18, fontWeight: 600 }}>Pneumonia</span>
         </RubReveal>
-        <Muted style={{ fontSize: 14, lineHeight: "19px", marginTop: 12, padding: "0 4px" }}>It&rsquo;s on every certificate, so we keep it covered. Our payments, funeral and probate teams can see the rest. You won&rsquo;t need to send it again.</Muted>
+        <Muted style={{ fontSize: 14, lineHeight: "19px", marginTop: 12, padding: "0 4px" }}>It&rsquo;s on most certificates, so we keep it covered. Our payments, funeral and probate teams can see the rest. You won&rsquo;t need to send it again.</Muted>
       </div>
       <Actions><Btn onClick={() => go("home")}>Done</Btn></Actions>
     </>
@@ -1511,14 +1515,14 @@ function ProbateBody() {
     { k: "done", date: "12 Dec", what: "Certificate added" },
     { k: "done", date: "14 Dec", what: "Valuation sent" },
     { k: "now", date: "Now", what: "You apply" },
-    { k: "next", date: "~5 weeks", what: "Grant arrives" },
+    { k: "next", date: noWill ? "~10 weeks" : "~5 weeks", what: "Grant arrives" },
     { k: "next", date: "Then", what: "We pay out" },
   ];
   // One list, not two: what changes is when each thing is possible.
   const can = [
     { what: "Pay the funeral", now: true },
     { what: "Stop {his} payments", now: true },
-    { what: "Pay the £300 probate fee", now: true },
+    { what: "Pay the £526 probate fee", now: true },
     { what: "Pay out what's left, {will}", now: false },
     { what: "Close {his} accounts", now: false },
   ];
@@ -1533,15 +1537,15 @@ function ProbateBody() {
             ? "It's the legal permission to deal with {name}'s money now {hes} died. With no will, the court gives you a letter called letters of administration. Most people still just say “the grant”."
             : "It's the legal permission to deal with {name}'s money now {hes} died. The court gives it to you as a letter called a grant. You're the executor, so you're the one who applies.")}
         </Muted>
-        {/* What the grant changes: drag six weeks forward and the rest of the money opens */}
+        {/* What the grant changes: drag the weeks forward and the rest of the money opens */}
         <div style={{ marginTop: 26, padding: "0 4px" }}>
           <p style={{ fontSize: 15, color: t.muted }}>You can use</p>
-          <div style={{ marginTop: 8 }}><Amount value={open ? 14212.8 : 4480} size={40} color={t.text} /></div>
+          <div style={{ marginTop: 8 }}><Amount value={open ? 59212.8 : 4706} size={40} color={t.text} /></div>
           <p style={{ fontSize: 15, lineHeight: "21px", color: t.muted, marginTop: 8, minHeight: 42 }}>
-            {open ? "The grant is here, so you can use all of it." : "For the funeral and the probate fee. The other £9,732.80 waits for the grant."}
+            {open ? "The grant is here, so you can use all of it." : "For the funeral and the probate fee. The other £54,506.80 waits for the grant."}
           </p>
         </div>
-        <div style={{ marginTop: 4 }}><GrantRuler demo={!live} onOpen={setOpen} tint={person.tint[0]} ink={t.text} muted={t.muted} edge={t.dark ? "rgba(255,255,255,.2)" : "#D9D9D9"} page={t.page} /></div>
+        <div style={{ marginTop: 4 }}><GrantRuler long={noWill} demo={!live} onOpen={setOpen} tint={person.tint[0]} ink={t.text} muted={t.muted} edge={t.dark ? "rgba(255,255,255,.2)" : "#D9D9D9"} page={t.page} /></div>
         <ul style={{ marginTop: 14, padding: "0 4px" }}>
           {can.map((c, i) => {
             const ok = c.now || open;
@@ -1555,17 +1559,17 @@ function ProbateBody() {
                   </AnimatePresence>
                 </span>
                 <span className="min-w-0 flex-1 py-2">{named(c.what)}</span>
-                <span className="shrink-0" style={{ fontSize: 14, color: t.muted }}>{ok ? "Now" : `From ${GRANT_DATE}`}</span>
+                <span className="shrink-0" style={{ fontSize: 14, color: t.muted }}>{ok ? "Now" : `From ${grantDate(noWill)}`}</span>
               </li>
             );
           })}
         </ul>
         <Section style={{ marginTop: 26 }}>What you&rsquo;ll need</Section>
         <Group>
-          <Row icon={<FileText size={16} strokeWidth={1.8} />} label="Our valuation" value={<span className="inline-flex items-center" style={{ gap: 6 }}>£14,212.80 <Glyph kind="done" size={15} /></span>} />
+          <Row icon={<FileText size={16} strokeWidth={1.8} />} label="Our valuation" value={<span className="inline-flex items-center" style={{ gap: 6 }}>{P.total} <Glyph kind="done" size={15} /></span>} />
           <Row icon={<ScrollText size={16} strokeWidth={1.8} />} label={noWill ? "Family details" : "The original will"} value={noWill ? "Who is in the family" : "You have it"} />
           <Row icon={<FileText size={16} strokeWidth={1.8} />} label="Death certificate" value={<span className="inline-flex items-center" style={{ gap: 6 }}>Added <Glyph kind="done" size={15} /></span>} />
-          <Row icon={<Landmark size={16} strokeWidth={1.8} />} label="Fee" value={named("£300, from {his} account")} />
+          <Row icon={<Landmark size={16} strokeWidth={1.8} />} label="Fee" value={named("£526, from {his} account")} />
         </Group>
         <Section style={{ marginTop: 26 }}>Where you are</Section>
         <Group>
@@ -1575,7 +1579,7 @@ function ProbateBody() {
         </Group>
         <Section style={{ marginTop: 26 }}>Words you&rsquo;ll see</Section>
         <Group>
-          <Term word="Estate" def="Everything someone owned when they died, minus what they owed." here={named("{name}'s estate with us is £14,212.80, before the funeral is paid.")} />
+          <Term word="Estate" def="Everything someone owned when they died, minus what they owed." here={named("{name}'s estate with us is £59,212.80, before the funeral is paid.")} />
           {noWill
             ? <Term word="Administrator" def="The person the court puts in charge of the estate when there's no will." here={named("That would be you. {name} didn't leave a will, so the law sets who can apply and who inherits.")} />
             : <Term word="Executor" def="The person a will names to sort out the estate." here={named("{name}'s will names you, so you apply and decide with the will.")} />}
@@ -1585,7 +1589,7 @@ function ProbateBody() {
           <Term word="Probate Registry" def="The court office that checks applications and sends grants." here="It's part of HM Courts & Tribunals. You apply to it online on GOV.UK." />
           <Term word="Valuation" def="A letter from each bank saying how much was held on the day they died." here="We've sent ours. The form asks for the total, so keep it to hand." />
         </Group>
-        <Muted style={{ fontSize: 13, lineHeight: "18px", marginTop: 12, padding: "0 4px" }}>If the registry stops to ask a question, a grant takes about 14 weeks. Averages for April to June 2026, Ministry of Justice.</Muted>
+        <Muted style={{ fontSize: 13, lineHeight: "18px", marginTop: 12, padding: "0 4px" }}>{noWill ? "" : "If your application is stopped, say for a query or a dispute, it takes about 14 weeks. "}Averages for April to June 2026, England and Wales, Ministry of Justice.</Muted>
         <div className="flex" style={{ marginTop: 16 }}><Btn icon={<ArrowUpRight size={17} strokeWidth={2} />}>Apply on GOV.UK</Btn></div>
       </div>
       <Tabs on="probate" />
@@ -1645,13 +1649,15 @@ function ChatBody() {
   const t = useT();
   const reduce = useReducedMotion();
   const named = useNamed();
+  const noWill = useNoWill();
+  const debits = usePayments().filter((p) => p.how.startsWith("Direct Debit")).length;
   const answers: Record<string, Msg[]> = {
     "What's probate?": [
       { t: "Probate is the legal permission to deal with someone's money after they die. A court office called the Probate Registry gives it, as a document called a grant of probate." },
-      { t: named("For {name}: you're the {role}, so you apply. It costs £300 and most grants take about 5 weeks. Until then we can pay the funeral and stop payments, but we can't pay out or close {his} accounts."), action: { label: "See the probate steps", to: "probate" } },
+      { t: named(`For {name}: you're the {role}, so you apply. It costs £526 and takes about ${noWill ? "10" : "5"} weeks on average. Until then we can pay the funeral and stop payments, but we can't pay out or close {his} accounts.`), action: { label: "See the probate steps", to: "probate" } },
     ],
     "What's a Direct Debit?": [
-      { t: named("A Direct Debit lets a company take money from an account when a bill is due. {name} had 5. Stopping one stops the payment, but it doesn't close {his} account with that company.") },
+      { t: named(`A Direct Debit lets a company take money from an account when a bill is due. {name} had ${debits}. Stopping one stops the payment, but it doesn't close {his} account with that company.`) },
       { t: "That's why we also send each company a notice of death.", action: { label: named("See {his} payments"), to: "payments" } },
     ],
     "Talk to a person": [
@@ -1867,10 +1873,11 @@ function Who() {
 function WhoBody() {
   const go = useGo();
   const t = useT();
+  const noWill = useNoWill();
   const lanes: { who: string; items: { k: GlyphKind; t: string; s: string }[] }[] = [
-    { who: "You", items: [{ k: "now", t: "Apply for probate", s: "GOV.UK" }, { k: "next", t: "Call Tell Us Once", s: "Council, pension" }] },
+    { who: "You", items: [{ k: "now", t: "Apply for probate", s: "GOV.UK" }, { k: "now", t: "Call Tell Us Once", s: "Within 28 days" }] },
     { who: "Us", items: [{ k: "done", t: "Freeze and value", s: "14 Dec" }, { k: "done", t: "Tell Aviva, EE, TV", s: "12 Dec" }, { k: "next", t: "Pay out the estate", s: "After grant" }] },
-    { who: "Others", items: [{ k: "waiting", t: "Probate Registry", s: "The grant" }, { k: "waiting", t: "Aviva, EE, TV", s: "Letters, ~10 days" }] },
+    { who: "Others", items: [{ k: "waiting", t: "Probate Registry", s: noWill ? "~10 weeks" : "~5 weeks" }, { k: "waiting", t: "Aviva, EE, TV", s: "Letters, ~10 days" }] },
   ];
   return (
     <>
@@ -1921,7 +1928,7 @@ export const allScreens: ScreenDef[] = [
   w("lt-chat", "19 Ask the assistant", Chat),
   w("lt-helper", "20 Let Kunle help", Helper),
   w("lt-pause", "21 Enough for today", Pause),
-  w("lt-home-after", "22 Home, a week on", HomeAfter),
+  w("lt-home-after", "22 Home, two weeks on", HomeAfter),
   w("lt-home-night", "23 Home at night", HomeNight, true),
 ];
 /** The same screens for other people: nothing is redrawn, only who died changes. */
